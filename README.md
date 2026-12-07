@@ -92,6 +92,11 @@ No other steps or edits are needed. All paths are relative to the project folder
 
 ```
 README.md              Project introduction (the final report will later be written here)
+LICENSE                MIT License for the project software
+DATA_LICENSE.md        Terms that apply to the source data and our derived tables
+REFERENCES.md          Dataset and software citations
+data_dictionary.md     Column-by-column documentation of cleaned and integrated tables
+metadata.json          Schema.org Dataset metadata (JSON-LD)
 ProjectPlan.md         Project plan
 StatusReport.md        Milestone 3 interim status report (progress, timeline, changes, challenges, contributions)
 WorkLog.md             Full technical work log (quality assessment, cleaning, integration, final report notes)
@@ -112,6 +117,34 @@ data/integrated/       person_level, crash_level, and daily tables (CSVs not com
 
 This project is in the interim stage (Milestone 3). The project plan is in [`ProjectPlan.md`](ProjectPlan.md), and the interim status report is in [`StatusReport.md`](StatusReport.md). Data acquisition, quality assessment, cleaning, and integration are finished and run end to end with `scripts/run_all.py`. The post-integration quality assessment, the analysis, the final documentation, and the final report will come next.
 
+## License
+
+The project software is released under the [MIT License](LICENSE). The source datasets and our derived tables follow the terms in [DATA_LICENSE.md](DATA_LICENSE.md). A machine-readable description of the project dataset is in [metadata.json](metadata.json). Column meanings, units, and cleaning steps are in [data_dictionary.md](data_dictionary.md).
+
 ## Data terms
 
 This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.
+
+The NOAA GHCN-Daily observations used here are a U.S. government work. Please cite the dataset and the Menne et al. (2012) article as listed in [REFERENCES.md](REFERENCES.md). Full source terms are in [DATA_LICENSE.md](DATA_LICENSE.md).
+
+## References
+
+City of Chicago. *Traffic Crashes - Crashes* (dataset id `85ca-t3if`) [dataset]. Chicago Data Portal. https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if. Accessed 16 November 2026. SODA API used: https://data.cityofchicago.org/resource/85ca-t3if.csv. Data owner: Chicago Police Department.
+
+City of Chicago. *Traffic Crashes - People* (dataset id `u6pd-qa9d`) [dataset]. Chicago Data Portal. https://data.cityofchicago.org/Transportation/Traffic-Crashes-People/u6pd-qa9d. Accessed 16 November 2026. SODA API used: https://data.cityofchicago.org/resource/u6pd-qa9d.csv. Data owner: Chicago Police Department.
+
+Menne, M. J., Durre, I., Korzeniewski, B., McNeill, S., Thomas, K., Yin, X., Anthony, S., Ray, R., Vose, R. S., Gleason, B. E., and Houston, T. G. (2012). *Global Historical Climatology Network - Daily (GHCN-Daily), Version 3* [dataset]. NOAA National Climatic Data Center. https://doi.org/10.7289/V5D21VHZ. Subset used: station USW00094846 (Chicago O'Hare International Airport), daily summaries file https://www.ncei.noaa.gov/data/daily-summaries/access/USW00094846.csv, accessed 16 November 2026.
+
+Menne, M. J., Durre, I., Vose, R. S., Gleason, B. E., and Houston, T. G. (2012). An overview of the Global Historical Climatology Network-Daily database. *Journal of Atmospheric and Oceanic Technology, 29*, 897-910. https://doi.org/10.1175/JTECH-D-11-00103.1.
+
+Python Software Foundation. *Python* (Version 3.13) [software]. https://www.python.org/.
+
+The pandas development team. (2026). *pandas-dev/pandas: Pandas* (Version v3.1.1) [software]. Zenodo. https://doi.org/10.5281/zenodo.23955360.
+
+McKinney, W. (2010). Data structures for statistical computing in Python. In S. van der Walt and J. Millman (Eds.), *Proceedings of the 9th Python in Science Conference* (pp. 56-61). https://doi.org/10.25080/Majora-92bf1922-00a.
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature, 585*, 357-362. https://doi.org/10.1038/s41586-020-2649-2.
+
+Reitz, K., and contributors. *Requests: HTTP for Humans* (Version 2.34.2) [software]. https://requests.readthedocs.io/en/stable/.
+
+The same reference list is also in [REFERENCES.md](REFERENCES.md).

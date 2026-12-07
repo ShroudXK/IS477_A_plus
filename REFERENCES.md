@@ -24,4 +24,8 @@ Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array program
 
 Reitz, K., and contributors. *Requests: HTTP for Humans* (Version 2.34.2) [software]. https://requests.readthedocs.io/en/stable/.
 
-The package versions used in this project are pinned in `requirements.txt` (Python 3.13, pandas 3.1.1, NumPy 2.5.5, and requests 2.34.2).
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*, 261-272. https://doi.org/10.1038/s41592-019-0686-2. Version used: SciPy 1.18.1.
+
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90-95. https://doi.org/10.1109/MCSE.2007.55. Version used: Matplotlib 3.11.2.
+
+The package versions used in this project are pinned in `requirements.txt` (Python 3.13, pandas 3.1.1, NumPy 2.5.5, requests 2.34.2, SciPy 1.18.1, and Matplotlib 3.11.2).

@@ -118,6 +118,13 @@
       "name": "NOAA GHCN-Daily daily summaries, station USW00094846",
       "contentUrl": "https://www.ncei.noaa.gov/data/daily-summaries/access/USW00094846.csv",
       "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Q1 analysis results (tables and figures)",
+      "contentUrl": "https://github.com/ShroudXK/IS477_A_plus/tree/main/results",
+      "encodingFormat": "text/csv",
+      "description": "Q1 tables (q1_summary.csv, q1_tests.csv, q1_by_precipitation.csv, q1_by_weekday.csv) and PNG figures produced by scripts/analyze_q1.py. SHA-256 values are in results/results_sha256.txt."
     }
   ],
   "variableMeasured": [

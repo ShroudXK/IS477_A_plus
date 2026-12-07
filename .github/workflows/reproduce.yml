@@ -1,0 +1,58 @@
+# Runs the full workflow on Linux, Windows, and macOS from a fresh clone,
+# then checks that the output files match the SHA-256 values recorded in
+# the repository. No secrets are needed: the raw data comes from public Box links.
+name: Reproduce workflow
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the full workflow
+        run: python scripts/run_all.py
+
+      - name: Compare outputs with the recorded SHA-256 values
+        shell: python
+        run: |
+          import hashlib, json, sys
+          from pathlib import Path
+
+          def sha256(path):
+              return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+          import subprocess
+          # Use the summary files as committed, not the ones this run rewrote.
+          def committed(path):
+              return json.loads(subprocess.check_output(["git", "show", f"HEAD:{path}"], text=True, encoding="utf-8"))
+          clean = committed("data/clean/cleaning_summary.json")
+          integ = committed("data/integrated/integration_summary.json")
+          expected = {f"data/clean/{k}_clean.csv": v["output_sha256"]
+                      for k, v in clean["datasets"].items()}
+          expected.update({f"data/integrated/{k}": v
+                           for k, v in integ["outputs_sha256"].items()})
+
+          bad = 0
+          for path, want in expected.items():
+              got = sha256(path)
+              status = "OK" if got == want else "MISMATCH"
+              bad += got != want
+              print(f"{status}: {path}")
+          sys.exit(1 if bad else 0)

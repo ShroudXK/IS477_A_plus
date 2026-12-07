@@ -1,0 +1,10 @@
+measure,value,p_value
+mean_difference_wet_minus_dry,14.8073,
+percent_difference_vs_dry,4.94,
+median_difference_wet_minus_dry,8.0,
+welch_t_statistic,3.9722,8.191e-05
+mann_whitney_u_statistic,70448.0,0.0007446
+ols_wet_effect_adjusted_for_weekday,13.1323,9.413e-05
+ols_wet_effect_se_adjusted_for_weekday,3.3439,
+ols_wet_effect_adjusted_for_weekday_month_year,15.3760,2.688e-07
+ols_wet_effect_se_adjusted_for_weekday_month_year,2.9602,

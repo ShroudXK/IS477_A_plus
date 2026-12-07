@@ -4,6 +4,7 @@
 
 Each step is its own script. If a step fails, the workflow stops.
 """
+import hashlib
 import subprocess
 import sys
 import time
@@ -11,14 +12,35 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-# Steps in order: acquisition -> quality assessment -> cleaning -> integration.
-# The analysis scripts will be added here when they are ready.
+# Steps in order: acquisition -> quality assessment -> cleaning -> integration -> analysis.
 STEPS = [
     ("Download raw data from Box and check SHA-256", "scripts/download_data.py"),
     ("Data quality assessment (read-only report)", "scripts/Data quality Assessment.py"),
     ("Clean the three datasets", "scripts/clean_data.py"),
     ("Integrate crashes, people, and weather", "scripts/integrate_data.py"),
 ]
+
+# Analysis: every scripts/analyze_q*.py runs in name order (analyze_q1.py,
+# analyze_q2.py, ...), so a new research-question script joins the workflow
+# just by being added to the scripts folder.
+for path in sorted((PROJECT_ROOT / "scripts").glob("analyze_q*.py")):
+    STEPS.append((f"Analysis {path.stem.removeprefix('analyze_').upper()}", f"scripts/{path.name}"))
+
+RESULTS_DIR = PROJECT_ROOT / "results"
+RESULTS_HASHES = RESULTS_DIR / "results_sha256.txt"
+
+
+def write_results_hashes():
+    """Record the SHA-256 of every results CSV so a rerun can be compared with ours."""
+    if not RESULTS_DIR.exists():
+        return
+    lines = []
+    for path in sorted(RESULTS_DIR.glob("*.csv")):
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        lines.append(f"{digest}  results/{path.name}\n")
+    with open(RESULTS_HASHES, "w", encoding="utf-8", newline="\n") as file:
+        file.writelines(lines)
+    print(f"Saved results/{RESULTS_HASHES.name} ({len(lines)} files)")
 
 
 def main():
@@ -31,6 +53,7 @@ def main():
         if result.returncode != 0:
             sys.exit(f"Step {number} failed: {script}. The workflow stopped.")
         print(f"--- Step {number} finished in {time.time() - start:.1f} s", flush=True)
+    write_results_hashes()
     print(f"\nAll steps finished in {time.time() - start_all:.1f} s.")
 
 

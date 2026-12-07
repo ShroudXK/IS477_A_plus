@@ -1,0 +1,256 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Chicago Traffic Safety: Weather, Crash Frequency, and Injury Patterns (2023-2024)",
+  "description": "A reproducible 2023-2024 snapshot that joins City of Chicago Traffic Crashes (Crashes and People) with daily NOAA GHCN-Daily weather observations from station USW00094846 (Chicago O'Hare International Airport). The integrated tables support analysis of how precipitation and other weather conditions relate to crash frequency and injury patterns in Chicago. Raw files were downloaded on 16 November 2026 (UTC) and are used as a frozen input. Cleaned and integrated CSV files can be regenerated with the project scripts or downloaded from the University of Illinois Box folder.",
+  "url": "https://github.com/ShroudXK/IS477_A_plus",
+  "identifier": "https://github.com/ShroudXK/IS477_A_plus",
+  "version": "interim-2026-11-19",
+  "dateCreated": "2026-11-16",
+  "dateModified": "2026-11-19",
+  "temporalCoverage": "2023-01-01/2024-12-31",
+  "spatialCoverage": [
+    {
+      "@type": "Place",
+      "name": "City of Chicago, Illinois, United States (reported traffic crashes under Chicago Police Department jurisdiction)",
+      "geo": {
+        "@type": "GeoShape",
+        "box": "41.64467 -87.93399 42.02278 -87.52459"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Chicago O'Hare International Airport weather station (USW00094846)",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.96017,
+        "longitude": -87.93164,
+        "elevation": "204.8 m"
+      }
+    }
+  ],
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Eric Xu"
+    },
+    {
+      "@type": "Person",
+      "name": "Jacob Lee"
+    },
+    {
+      "@type": "Person",
+      "name": "Yifei Zhang"
+    },
+    {
+      "@type": "Person",
+      "name": "Jiacheng Lin"
+    }
+  ],
+  "license": {
+    "@type": "CreativeWork",
+    "name": "Mixed source terms documented in DATA_LICENSE.md",
+    "description": "Project software is released under the MIT License. The source crash data and all derived tables follow the City of Chicago Data Terms of Use. The NOAA GHCN-Daily weather observations are a U.S. government work; NOAA/NCEI ask for citation and disclaim any warranty. See DATA_LICENSE.md in this repository.",
+    "url": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html"
+  },
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "Traffic Crashes - Crashes",
+      "identifier": "85ca-t3if",
+      "creator": {
+        "@type": "Organization",
+        "name": "City of Chicago"
+      },
+      "url": "https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Traffic Crashes - People",
+      "identifier": "u6pd-qa9d",
+      "creator": {
+        "@type": "Organization",
+        "name": "City of Chicago"
+      },
+      "url": "https://data.cityofchicago.org/Transportation/Traffic-Crashes-People/u6pd-qa9d"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Global Historical Climatology Network - Daily (GHCN-Daily), Version 3",
+      "identifier": "https://doi.org/10.7289/V5D21VHZ",
+      "creator": {
+        "@type": "Organization",
+        "name": "NOAA National Centers for Environmental Information"
+      },
+      "url": "https://doi.org/10.7289/V5D21VHZ",
+      "description": "Subset: station USW00094846, daily summaries file accessed 16 November 2026."
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Cleaned and integrated tables",
+      "contentUrl": "https://uofi.box.com/s/fkrjtcdoowhcme7po5cvf3kdi145cld0",
+      "encodingFormat": "text/csv",
+      "description": "Copy of the cleaned tables on University of Illinois Box. The same files can be regenerated with scripts/run_all.py."
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Raw snapshot (Crashes, People, and NOAA station file)",
+      "contentUrl": "https://uofi.box.com/s/alz9j0cq7p33m014fe2qy86cptyg7kau",
+      "encodingFormat": "text/csv",
+      "description": "Frozen raw files downloaded 16 November 2026 (UTC), with SHA-256 checksums in data/raw/checksums.sha256."
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Traffic Crashes - Crashes (source SODA API)",
+      "contentUrl": "https://data.cityofchicago.org/resource/85ca-t3if.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Traffic Crashes - People (source SODA API)",
+      "contentUrl": "https://data.cityofchicago.org/resource/u6pd-qa9d.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "NOAA GHCN-Daily daily summaries, station USW00094846",
+      "contentUrl": "https://www.ncei.noaa.gov/data/daily-summaries/access/USW00094846.csv",
+      "encodingFormat": "text/csv"
+    }
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "crash_record_id",
+      "description": "Unique crash identifier used to join Crashes and People."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "crash_date",
+      "description": "Date and time of the crash as entered by the reporting officer.",
+      "unitText": "datetime"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "crash_day",
+      "description": "Calendar date of the crash, used to join O'Hare daily weather.",
+      "unitText": "date"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "person_id",
+      "description": "Unique person identifier."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "person_type",
+      "description": "Roadway user type (driver, passenger, pedestrian, bicycle, and other categories)."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "age",
+      "description": "Age of the person involved, after invalid-age cleanup.",
+      "unitText": "year"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "age_group",
+      "description": "Age band derived from cleaned age, including Unknown."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "injury_classification",
+      "description": "Severity of injury sustained by the person."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "injured",
+      "description": "Binary flag: 1 if the person has a recorded injury, 0 if none, missing if unknown."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "most_severe_injury",
+      "description": "Most severe injury among people in the crash, as recorded on the crash report."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "injuries_total",
+      "description": "Total injured persons on the crash report."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "prcp_mm",
+      "description": "Daily precipitation at O'Hare, converted from tenths of millimeters.",
+      "unitText": "mm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "prcp_trace",
+      "description": "True if GHCN recorded only a trace of precipitation that day."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "wet_day",
+      "description": "1 if measured precipitation is greater than 0 mm; trace days are 0.",
+      "unitText": "0/1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "tmax_c",
+      "description": "Daily maximum temperature at O'Hare.",
+      "unitText": "°C"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "tmin_c",
+      "description": "Daily minimum temperature at O'Hare.",
+      "unitText": "°C"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "snow_mm",
+      "description": "Daily snowfall at O'Hare.",
+      "unitText": "mm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "snwd_mm",
+      "description": "Snow depth at O'Hare.",
+      "unitText": "mm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "crash_count",
+      "description": "Number of reported crashes on a calendar day."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "latitude",
+      "description": "Crash latitude after invalid (0, 0) coordinates were set to missing.",
+      "unitText": "decimal degrees"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "longitude",
+      "description": "Crash longitude after invalid (0, 0) coordinates were set to missing.",
+      "unitText": "decimal degrees"
+    }
+  ],
+  "keywords": [
+    "Chicago",
+    "traffic crashes",
+    "traffic safety",
+    "weather",
+    "precipitation",
+    "injury",
+    "GHCN-Daily",
+    "O'Hare",
+    "reproducible research"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "encodingFormat": "text/csv",
+  "comment": "Column-level documentation is in data_dictionary.md. Software is documented in LICENSE and requirements.txt."
+}

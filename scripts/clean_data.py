@@ -54,7 +54,7 @@ def clean_crashes(raw_folder, clean_folder):
     df["severity_missing"] = df["most_severe_injury"].isna()
 
     output = clean_folder / "crashes_clean.csv"
-    df.to_csv(output, index=False)
+    df.to_csv(output, index=False, lineterminator="\n")
 
     summary = {
         "rows_before": rows_before,
@@ -111,7 +111,7 @@ def clean_people(raw_folder, clean_folder):
     df["injured"] = df["injury_classification"].map(injury_codes).astype("Int64")
 
     output = clean_folder / "people_clean.csv"
-    df.to_csv(output, index=False)
+    df.to_csv(output, index=False, lineterminator="\n")
 
     summary = {
         "rows_before": rows_before,
@@ -155,7 +155,7 @@ def clean_weather(raw_folder, clean_folder):
     df["date"] = df["date"].dt.strftime("%Y-%m-%d")
 
     output = clean_folder / "weather_clean.csv"
-    df.to_csv(output, index=False)
+    df.to_csv(output, index=False, lineterminator="\n")
 
     summary = {
         "rows_before": rows_before,
@@ -200,7 +200,7 @@ def main():
         print(f"{name}: {stats['rows_before']:,} -> {stats['rows_after']:,} rows")
 
     output = args.out_dir / "cleaning_summary.json"
-    with open(output, "w", encoding="utf-8") as file:
+    with open(output, "w", encoding="utf-8", newline="\n") as file:
         json.dump(summary, file, indent=2)
     print(f"Summary saved to: {output}")
 

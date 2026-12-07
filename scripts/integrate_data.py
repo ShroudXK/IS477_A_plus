@@ -305,7 +305,7 @@ def main():
     output_sha = {}
     for name, table in outputs.items():
         path = OUT_DIR / name
-        table.to_csv(path, index=False)
+        table.to_csv(path, index=False, lineterminator="\n")
         output_sha[name] = sha256(path)
         print(f"Saved {path.relative_to(PROJECT_ROOT)} ({len(table):,} rows)")
 
@@ -335,7 +335,7 @@ def main():
         },
         "outputs_sha256": output_sha,
     }
-    with open(OUT_DIR / "integration_summary.json", "w", encoding="utf-8") as file:
+    with open(OUT_DIR / "integration_summary.json", "w", encoding="utf-8", newline="\n") as file:
         json.dump(summary, file, indent=2)
     print(f"Summary saved to: data/integrated/integration_summary.json")
 

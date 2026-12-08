@@ -74,7 +74,16 @@ This script downloads the files from Box into `data/raw/` and verifies every SHA
 A day is **wet** (`wet_day` = 1) only when the measured precipitation at O'Hare, `prcp_mm`, is greater than 0 mm. NOAA records some days as a **trace** of precipitation (flag `T`, too little to measure, stored as 0 mm). In this snapshot 79 of the 731 days are trace days, and we count them as **dry** (`wet_day` = 0). This gives 260 wet days and 471 dry days (392 with no precipitation and 79 with a trace). The flag `prcp_trace` keeps trace days identifiable, and the Q1 analysis also reports them as their own group. See [`data_dictionary.md`](data_dictionary.md).
 
 
+## Data quality (Yifei Zhang)
 
+I checked the quality of the integrated tables (`person_level.csv`, `crash_level.csv`, and `daily.csv`) with the same four headings I used for the raw files: accuracy, completeness, timeliness, and consistency. The checks are in [`scripts/analyze_q0_quality.py`](scripts/analyze_q0_quality.py). Every check, with its count, denominator, result, and how the issue was handled, is in [`q0_quality_checks.csv`](results/q0_quality_checks.csv) (check IDs A1-A7, C1-C6, T1-T6, S1-S21), and the missing-value count for every column of the three tables is in [`q0_quality_completeness.csv`](results/q0_quality_completeness.csv).
+
+- **Accuracy.** No cleaned age is outside 0-110, all non-blank `injury_classification` values are official categories, and `injuries_total` equals the sum of its four injury components in all 222,301 crashes that have it. A few small issues remain. 503 drivers (0.13% of drivers) are recorded as age 1-15, which is implausible; I kept them as recorded, and leaving them out changes the 0-17 injury proportion by less than 0.1 percentage point. 364 crashes (0.16%) have a posted speed limit of 0 mph; I kept them because no research question uses speed. 23 people have an age over 100 (maximum 110); they are kept and all fall in 65+.
+- **Completeness.** The largest gap is age: 145,664 of 491,892 people (29.61%) have no usable age, 143,698 blank in the source plus 1,966 invalid ages set to missing in cleaning. These people are not imputed; Q3 reports them as an "Unknown" age group. `injury_classification` is blank for 101 people (0.02%), who are left out of injury proportions rather than counted as not injured. 509 crashes (0.23%) have no People rows, and their people counts stay blank, not 0. Coordinates are missing for 2,239 crashes (1.00%). Weather and all join keys are complete.
+- **Timeliness.** All crash times fall between 2023-01-01 00:00 and 2024-12-31 23:47, and the daily table has all 731 days of 2023-2024, each with at least one crash. The snapshot was downloaded on 2026-11-16 (UTC), 685 days after the study period ended, and no record was reported to the police after the download, so late reports are included. The police were notified more than 24 hours after the crash in 21,493 crashes (9.65%), more than 30 days later in 372, and in 2025 in 139. We use the crash date, not the notification date.
+- **Consistency.** There are no duplicate keys. Every person matches a crash (491,892 / 491,892), every crash and person has an O'Hare weather row, and 222,301 of 222,810 crashes (99.77%) have people. The weather values for the same day agree across the three tables, daily and crash-level counts add up to the person table, `age_group` matches `age`, and `wet_day` equals `prcp_mm` > 0 in every row of every table (260 wet and 471 dry days, with the 79 trace days counted as dry). The cross-table disagreements flagged by integration are unchanged: 25 crashes with different timestamps, 240 where `injuries_total` differs from the injured people, 3 severity disagreements, 3 with blank severity but people listed, and 76 with unknown-injury people (340 crashes in `cross_table_review.csv`). The officer's weather and the O'Hare daily value often differ, which is expected because one is recorded at the crash time and place and the other is a daily total from one station: 2,232 of 25,149 crashes (8.88%) with precipitation-type weather recorded by the officer fall on dry O'Hare days, and 46,816 of 171,690 crashes (27.27%) recorded as CLEAR fall on wet O'Hare days.
+
+Overall, the integrated tables are suitable for the four research questions if age missingness and unknown injuries are handled explicitly, as in Q3.
 
 ## Workflow
 
@@ -127,7 +136,7 @@ No other steps or edits are needed. All paths are relative to the project folder
 ## Repository structure
 
 ```
-README.md              Project introduction (the final report will later be written here)
+README.md              Project introduction
 LICENSE                MIT License for the project software
 DATA_LICENSE.md        Terms that apply to the source data and our derived tables
 REFERENCES.md          Dataset and software citations
@@ -154,18 +163,9 @@ data/integrated/       person_level, crash_level, and daily tables (CSVs not com
                        cross_table_review.csv, and integration_summary.json
 ```
 
-## Results
+## Findings
 
-### Data quality (Yifei Zhang)
 
-I checked the quality of the integrated tables (`person_level.csv`, `crash_level.csv`, and `daily.csv`) with the same four headings I used for the raw files: accuracy, completeness, timeliness, and consistency. The checks are in [`scripts/analyze_q0_quality.py`](scripts/analyze_q0_quality.py). Every check, with its count, denominator, result, and how the issue was handled, is in [`q0_quality_checks.csv`](results/q0_quality_checks.csv) (check IDs A1-A7, C1-C6, T1-T6, S1-S21), and the missing-value count for every column of the three tables is in [`q0_quality_completeness.csv`](results/q0_quality_completeness.csv).
-
-- **Accuracy.** No cleaned age is outside 0-110, all non-blank `injury_classification` values are official categories, and `injuries_total` equals the sum of its four injury components in all 222,301 crashes that have it. A few small issues remain. 503 drivers (0.13% of drivers) are recorded as age 1-15, which is implausible; I kept them as recorded, and leaving them out changes the 0-17 injury proportion by less than 0.1 percentage point. 364 crashes (0.16%) have a posted speed limit of 0 mph; I kept them because no research question uses speed. 23 people have an age over 100 (maximum 110); they are kept and all fall in 65+.
-- **Completeness.** The largest gap is age: 145,664 of 491,892 people (29.61%) have no usable age, 143,698 blank in the source plus 1,966 invalid ages set to missing in cleaning. These people are not imputed; Q3 reports them as an "Unknown" age group. `injury_classification` is blank for 101 people (0.02%), who are left out of injury proportions rather than counted as not injured. 509 crashes (0.23%) have no People rows, and their people counts stay blank, not 0. Coordinates are missing for 2,239 crashes (1.00%). Weather and all join keys are complete.
-- **Timeliness.** All crash times fall between 2023-01-01 00:00 and 2024-12-31 23:47, and the daily table has all 731 days of 2023-2024, each with at least one crash. The snapshot was downloaded on 2026-11-16 (UTC), 685 days after the study period ended, and no record was reported to the police after the download, so late reports are included. The police were notified more than 24 hours after the crash in 21,493 crashes (9.65%), more than 30 days later in 372, and in 2025 in 139. We use the crash date, not the notification date.
-- **Consistency.** There are no duplicate keys. Every person matches a crash (491,892 / 491,892), every crash and person has an O'Hare weather row, and 222,301 of 222,810 crashes (99.77%) have people. The weather values for the same day agree across the three tables, daily and crash-level counts add up to the person table, `age_group` matches `age`, and `wet_day` equals `prcp_mm` > 0 in every row of every table (260 wet and 471 dry days, with the 79 trace days counted as dry). The cross-table disagreements flagged by integration are unchanged: 25 crashes with different timestamps, 240 where `injuries_total` differs from the injured people, 3 severity disagreements, 3 with blank severity but people listed, and 76 with unknown-injury people (340 crashes in `cross_table_review.csv`). The officer's weather and the O'Hare daily value often differ, which is expected because one is recorded at the crash time and place and the other is a daily total from one station: 2,232 of 25,149 crashes (8.88%) with precipitation-type weather recorded by the officer fall on dry O'Hare days, and 46,816 of 171,690 crashes (27.27%) recorded as CLEAR fall on wet O'Hare days.
-
-Overall, the integrated tables are suitable for the four research questions if age missingness and unknown injuries are handled explicitly, as in Q3.
 
 ### Q1: Daily crashes on days with and without precipitation (Eric Xu)
 

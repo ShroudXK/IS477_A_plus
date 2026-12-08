@@ -205,9 +205,10 @@ def main():
     drivers = analysis[analysis["person_type"] == "DRIVER"]
     d_chi2, d_dof, d_log_p, d_v = chi_square(
         pd.crosstab(drivers["age_group"], drivers["injured"]).loc[AGE_GROUPS])
-    known_unknown = person[known_injury].assign(age_known=lambda d: d["age"].notna())
-    u_chi2, u_dof, u_log_p, _ = chi_square(pd.crosstab(known_unknown["age_known"],
-                                                   known_unknown["injured"]))
+    # Known vs unknown age, among people with a known injury status.
+    age_known = person.loc[known_injury, "age"].notna()
+    u_chi2, u_dof, u_log_p, _ = chi_square(pd.crosstab(age_known,
+                                                   person.loc[known_injury, "injured"]))
     # Sensitivity: drivers recorded as age 1-15 are implausible (see quality check A2).
     young_drivers = (analysis["person_type"] == "DRIVER") & (analysis["age"] <= 15)
     young = analysis[(analysis["age_group"] == "0-17") & ~young_drivers]

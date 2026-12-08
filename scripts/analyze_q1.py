@@ -92,7 +92,7 @@ def ols_wet_effect(daily, controls):
     se = float(np.sqrt(cov[1, 1]))
     t = beta[1] / se
     p = 2 * stats.t.sf(abs(t), dof)
-    return float(beta[1]), se, float(p), dof
+    return float(beta[1]), se, float(p)
 
 
 def main():

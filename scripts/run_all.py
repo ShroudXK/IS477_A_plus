@@ -24,7 +24,9 @@ STEPS = [
 # analyze_q2.py, ...), so a new research-question script joins the workflow
 # just by being added to the scripts folder.
 for path in sorted((PROJECT_ROOT / "scripts").glob("analyze_q*.py")):
-    STEPS.append((f"Analysis {path.stem.removeprefix('analyze_').upper()}", f"scripts/{path.name}"))
+    question = path.stem.removeprefix("analyze_").split("_")[0].upper()  # "q0_quality" -> "Q0"
+    title = "Post-integration quality assessment" if question == "Q0" else f"Analysis {question}"
+    STEPS.append((title, f"scripts/{path.name}"))
 
 RESULTS_DIR = PROJECT_ROOT / "results"
 RESULTS_HASHES = RESULTS_DIR / "results_sha256.txt"

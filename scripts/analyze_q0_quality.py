@@ -50,10 +50,6 @@ def num(series):
     return pd.to_numeric(series, errors="coerce")
 
 
-def flag(series):
-    return series.eq("True").fillna(False)
-
-
 def pct(count, denominator):
     if denominator == 0:
         return ""
@@ -96,14 +92,12 @@ def main():
     # Numeric and boolean versions of the columns used below.
     age = num(person["age"])
     person_injured = num(person["injured"])
-    invalid_age = flag(person["invalid_age"])
+    invalid_age = person["invalid_age"] == "True"
     p_wet = num(person["wet_day"])
     c_wet = num(crash["wet_day"])
     d_wet = num(daily["wet_day"])
-    p_trace = flag(person["prcp_trace"])
-    c_trace = flag(crash["prcp_trace"])
-    d_trace = flag(daily["prcp_trace"])
-    has_people = flag(crash["has_people"])
+    has_people = crash["has_people"] == "True"
+    c_trace = crash["prcp_trace"] == "True"
 
     # =====================================================================
     # ACCURACY: are the values plausible and valid?
@@ -212,7 +206,7 @@ def main():
         "The same crashes have blank injuries_total",
         "Kept in crash counts. Their people counts stay blank (unknown), not 0.")
 
-    missing_coords = flag(crash["missing_coordinates"])
+    missing_coords = crash["missing_coordinates"] == "True"
     add("Completeness", "C4", "crash_level",
         "Latitude or longitude missing (includes 17 recorded as 0,0)",
         missing_coords.sum(), n_crash,
@@ -357,18 +351,18 @@ def main():
         "Person weather uses the official Crashes date",
         "No action needed.")
 
-    wet_rules = [
-        ("daily", d_wet, num(daily["prcp_mm"]), d_trace, n_daily),
-        ("crash_level", c_wet, num(crash["prcp_mm"]), c_trace, n_crash),
-        ("person_level", p_wet, num(person["prcp_mm"]), p_trace, n_person),
-    ]
-    wet_bad = sum(int((w != (prcp > 0).astype(int)).sum()) for _, w, prcp, _, _ in wet_rules)
-    trace_wet = sum(int((tr & (w == 1)).sum()) for _, w, _, tr, _ in wet_rules)
+    wet_bad = 0
+    trace_wet = 0
+    for table, wet in [(daily, d_wet), (crash, c_wet), (person, p_wet)]:
+        prcp = num(table["prcp_mm"])
+        trace = table["prcp_trace"] == "True"
+        wet_bad += int((wet != (prcp > 0).astype(int)).sum())
+        trace_wet += int((trace & (wet == 1)).sum())
     add("Consistency", "S8", "daily, crash_level, person_level",
         "Rows where wet_day does not equal (prcp_mm > 0)",
         wet_bad, n_daily + n_crash + n_person,
         f"Trace days marked wet: {trace_wet}. Wet days in daily: {int((d_wet == 1).sum())} of {n_daily}; "
-        f"trace days in daily: {int(d_trace.sum())}",
+        f"trace days in daily: {int((daily['prcp_trace'] == 'True').sum())}",
         "No action needed. A wet day is a day with measured precipitation > 0 mm; trace days are dry.")
 
     # Daily counts equal the counts from the crash and person tables.
@@ -450,8 +444,8 @@ def main():
          "Only known injuries are counted; unknown is not treated as 'not injured'."),
     ]
     for column, check_id, label, handling in cross:
-        in_crash = int(flag(crash[column]).sum())
-        in_review = int(flag(review[column]).sum())
+        in_crash = int((crash[column] == "True").sum())
+        in_review = int((review[column] == "True").sum())
         add("Consistency", check_id, "crash_level",
             label, in_crash, n_crash,
             f"cross_table_review.csv lists {in_review}",
@@ -484,16 +478,11 @@ def main():
         "Daily precipitation can fall at other hours of the day",
         "Expected for the same reason as S20. Neither value is changed.")
 
-    order = {"Accuracy": 0, "Completeness": 1, "Timeliness": 2, "Consistency": 3}
-    def sort_key(row):
-        check_id = row["check_id"]
-        return (order[row["dimension"]], check_id[0], int(check_id[1:]))
-
-    checks = sorted(checks, key=sort_key)
+    # The checks are added in ID order (A1-A7, C1-C6, T1-T6, S1-S21).
     save_csv(checks, "q0_quality_checks.csv")
     save_csv(completeness, "q0_quality_completeness.csv")
 
-    for dimension in order:
+    for dimension in ["Accuracy", "Completeness", "Timeliness", "Consistency"]:
         rows = [r for r in checks if r["dimension"] == dimension]
         print(f"\n{dimension}")
         for r in rows:

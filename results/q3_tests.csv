@@ -1,0 +1,17 @@
+measure,value,p_value
+people_in_analysis_known_age_and_known_injury,346226,
+chi_square_age_group_by_injured,998.4795,1.907e-212
+chi_square_degrees_of_freedom,6,
+cramers_v_age_group_by_injured,0.0537,
+chi_square_age_group_by_injured_drivers_only,122.3540,5.218e-24
+cramers_v_age_group_by_injured_drivers_only,0.0211,
+chi_square_known_vs_unknown_age_by_injured,10774.7417,<1e-300
+sensitivity_0_17_proportion_excluding_drivers_aged_1_15,0.1866,
+sensitivity_drivers_aged_1_15_excluded,503,
+standardized_injury_proportion_0-17,0.1386,
+standardized_injury_proportion_18-24,0.1364,
+standardized_injury_proportion_25-34,0.1369,
+standardized_injury_proportion_35-44,0.1302,
+standardized_injury_proportion_45-54,0.1252,
+standardized_injury_proportion_55-64,0.1302,
+standardized_injury_proportion_65+,0.1275,

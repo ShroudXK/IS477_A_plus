@@ -1,0 +1,4 @@
+age_status,people,share_of_people_percent,unknown_injury,known_injury,injured,injury_proportion,hit_and_run_percent
+Known age,346228,70.39,2,346226,44866,0.1296,15.67
+Missing age (blank in source),143698,29.21,99,143599,4415,0.0307,56.34
+Invalid age (set to missing in cleaning),1966,0.40,0,1966,244,0.1241,14.70

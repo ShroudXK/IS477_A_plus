@@ -247,6 +247,8 @@ We grouped observations by crash date when estimating uncertainty because people
 
 Q1 found more reported crashes per day on wet days. Q4 asks a different question: among people already involved in reported crashes, what share were injured? The results do not tell us how precipitation affects injury risk per trip.
 
+**Q4 files:** [Analysis script](scripts/analyze_q4.py) · [Results table](results/q4_by_road_user_and_weather.csv)
+
 ## Challenges
 
 **Matching citywide crashes to one weather station.** NOAA provides one daily observation from O'Hare, while the police records describe crashes at different times and locations. A crash classified as occurring on a wet day might have happened before precipitation began or in a neighborhood that stayed dry. In the [post-integration checks](results/q0_quality_checks.csv), 27.27% of crashes coded CLEAR by the reporting officer occurred on days classified as wet at O'Hare. This does not necessarily mean that either source is wrong. The measurements describe different places and time windows. We kept both and used the station record consistently to classify days.

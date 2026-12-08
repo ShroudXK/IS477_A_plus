@@ -22,7 +22,7 @@ This project looks at how daily weather and driving conditions are related to tr
 
 4. **Supporting question:** Do injury proportions for different roadway user types vary between days with and without precipitation?
 
-## Datasets
+## Data Profile
 
 We use three complementary datasets. The Chicago crash and people records are joined by crash ID. Daily weather is then joined by date.
 
@@ -31,6 +31,13 @@ We use three complementary datasets. The Chicago crash and people records are jo
 | Chicago Traffic Crashes — Crashes (`85ca-t3if`) | Chicago Data Portal; City of Chicago / Chicago Police Department | [Crashes dataset](https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if/about_data) |
 | Chicago Traffic Crashes — People (`u6pd-qa9d`) | Chicago Data Portal; City of Chicago / Chicago Police Department | [People dataset](https://data.cityofchicago.org/Transportation/Traffic-Crashes-People/u6pd-qa9d) |
 | NOAA GHCN-Daily, Chicago O'Hare (`USW00094846`) | NOAA National Centers for Environmental Information | [DOI 10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ); [station page](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00094846/detail); [daily summaries CSV](https://www.ncei.noaa.gov/data/daily-summaries/access/USW00094846.csv) |
+The **Crashes** dataset has one row per reported crash. It includes a crash ID, the reported crash date and time, location, officer-reported road and weather conditions, and crash-level injury totals. We use the official crash date to count reported crashes by day for Q1 and to link crashes to the NOAA weather records.
+
+The **People** dataset has one row per recorded crash participant. It includes a person ID, the associated crash ID, road user type, age, and injury classification. We use these records to compare injury proportions by road user type in Q2, by age in Q3, and by road user type and precipitation in Q4. Joining by crash ID lets us assign each person the same weather classification as their crash.
+
+The **NOAA** dataset has one row per station and date. We use the O'Hare station's daily precipitation measurements and retain the flag for trace precipitation. The source file also contains temperature, snowfall, and snow depth. This project uses the 731 observations from 2023 and 2024. Weather is joined by calendar date, so it describes daily conditions at O'Hare rather than conditions at a specific crash location.
+
+The raw files are downloaded into `data/raw/` from the frozen Box snapshot described below. The [cleaning script](scripts/clean_data.py) writes cleaned files to `data/clean/`, and the [integration script](scripts/integrate_data.py) creates the person, crash, and daily tables in `data/integrated/`. The [data dictionary](data_dictionary.md) documents the fields and units. We report aggregate findings rather than highlighting individual crash participants. The source terms and attribution requirements are documented in [DATA_LICENSE.md](DATA_LICENSE.md).
 
 ## Data snapshot and access
 

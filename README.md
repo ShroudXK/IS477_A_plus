@@ -177,8 +177,6 @@ The differences between road user types were statistically significant (chi-squa
 These results describe injury proportions among people involved in reported crashes, not the overall risk of injury for each mode of transportation. Differences in travel exposure and unreported crashes are not accounted for. These are associations in observational data, not causal effects.
 
 Tables: q2_by_road_user.csv, q2_coverage.csv, q2_tests.csv. Figure:
-
-Tables: q2_by_road_user.csv, q2_coverage.csv, q2_tests.csv. Figure:
 ![Q2: Injury proportions by road user type](results/q2_injury_proportion_by_road_user.png)
 
 ### Q3: Injured people by age group (Yifei Zhang)

@@ -156,7 +156,7 @@ data/integrated/       person_level, crash_level, and daily tables (CSVs not com
 
 ## Results
 
-### Post-integration data quality assessment (Yifei Zhang)
+### Data quality (Yifei Zhang)
 
 I checked the quality of the integrated tables (`person_level.csv`, `crash_level.csv`, and `daily.csv`) with the same four headings I used for the raw files: accuracy, completeness, timeliness, and consistency. The checks are in [`scripts/analyze_q0_quality.py`](scripts/analyze_q0_quality.py). Every check, with its count, denominator, result, and how the issue was handled, is in [`q0_quality_checks.csv`](results/q0_quality_checks.csv) (check IDs A1-A7, C1-C6, T1-T6, S1-S21), and the missing-value count for every column of the three tables is in [`q0_quality_completeness.csv`](results/q0_quality_completeness.csv).
 

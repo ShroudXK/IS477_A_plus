@@ -164,6 +164,11 @@ Tables: [`q1_summary.csv`](results/q1_summary.csv), [`q1_tests.csv`](results/q1_
 ![Mean daily crashes by precipitation amount](results/q1_mean_crashes_by_precipitation.png)
 ![Mean daily crashes by weekday, wet vs dry](results/q1_mean_crashes_by_weekday.png)
 
+### Q2: Injured people by road user type (Jacob Lee)
+
+Tables: q2_by_road_user.csv, q2_coverage.csv, q2_tests.csv. Figure:
+![Q2: Injury proportions by road user type](results/q2_injury_proportion_by_road_user.png)
+
 ### Q3: Injured people by age group (Yifei Zhang)
 
 I used `data/integrated/person_level.csv` (491,892 people). A person is **injured** if `injury_classification` is REPORTED, NOT EVIDENT; NONINCAPACITATING INJURY; INCAPACITATING INJURY; or FATAL (`injured` = 1). The 101 people with a blank injury classification are left out of the proportions. I used the age groups already created in cleaning: 0-17, 18-24, 25-34, 35-44, 45-54, 55-64, and 65+. The 145,664 people with no usable age (29.61%) are reported as "Unknown" and left out of the age-group proportions, which leaves 346,226 people with both a known age and a known injury status.

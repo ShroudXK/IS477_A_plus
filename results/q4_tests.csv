@@ -1,0 +1,5 @@
+scenario,null_hypothesis,f_statistic,df_num,df_denom,p_value,known_injury_people,crash_days
+trace_counted_as_dry,All four wet-dry differences are zero,1.49417,4,730,0.202117,491303,731
+trace_counted_as_dry,Wet-dry differences are equal across types,1.4368,3,730,0.230774,491303,731
+trace_excluded,All four wet-dry differences are zero,1.33986,4,651,0.25363,442651,652
+trace_excluded,Wet-dry differences are equal across types,1.10536,3,651,0.346223,442651,652

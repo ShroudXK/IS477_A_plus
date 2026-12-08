@@ -24,11 +24,8 @@ def read_csv(path):
     return data
 
 def sha256(path):
-    hash_value = hashlib.sha256()
     with open(path, "rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            hash_value.update(chunk)
-    return hash_value.hexdigest()
+        return hashlib.file_digest(file, "sha256").hexdigest()
 
 def clean_crashes(raw_folder, clean_folder):
     filename = "crashes_2023_2024.csv"
@@ -66,7 +63,6 @@ def clean_crashes(raw_folder, clean_folder):
         "missing_severity": int(df["severity_missing"].sum()),
         "date_parse_failures": int(crash_dates.isna().sum()),
     }
-    del df
     return summary, output
 
 
@@ -128,7 +124,6 @@ def clean_people(raw_folder, clean_folder):
         "unknown_injury_flag": int(df["injured"].isna().sum()),
         "date_parse_failures": int(person_dates.isna().sum()),
     }
-    del df
     return summary, output
 
 
@@ -167,7 +162,6 @@ def clean_weather(raw_folder, clean_folder):
         "days_with_measurable_precipitation": int(df["wet_day"].sum()),
         "days_with_zero_measured_precipitation": int((df["prcp_mm"] == 0).sum()),
     }
-    del df
     return summary, output
 
 

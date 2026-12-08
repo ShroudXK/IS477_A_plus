@@ -35,9 +35,7 @@ INJURY_RANK = {
     "INCAPACITATING INJURY": 3,
     "FATAL": 4,
 }
-RANK_TO_LABEL = {}
-for label, rank in INJURY_RANK.items():
-    RANK_TO_LABEL[rank] = label
+RANK_TO_LABEL = {rank: label for label, rank in INJURY_RANK.items()}
 
 # Counts measured in Yifei's quality assessment. The script stops if any differ.
 EXPECTED = {
@@ -92,11 +90,8 @@ def check(condition, message):
 
 
 def sha256(path):
-    hash_value = hashlib.sha256()
     with open(path, "rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            hash_value.update(chunk)
-    return hash_value.hexdigest()
+        return hashlib.file_digest(file, "sha256").hexdigest()
 
 
 def read_clean(name, columns):
@@ -337,7 +332,7 @@ def main():
     }
     with open(OUT_DIR / "integration_summary.json", "w", encoding="utf-8", newline="\n") as file:
         json.dump(summary, file, indent=2)
-    print(f"Summary saved to: data/integrated/integration_summary.json")
+    print("Summary saved to: data/integrated/integration_summary.json")
 
 
 if __name__ == "__main__":

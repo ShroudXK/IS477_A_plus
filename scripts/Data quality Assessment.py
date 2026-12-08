@@ -12,22 +12,12 @@ INJURY_RANK = {
     "NO INDICATION OF INJURY": 0, "REPORTED, NOT EVIDENT": 1,
     "NONINCAPACITATING INJURY": 2, "INCAPACITATING INJURY": 3, "FATAL": 4,
 }
-INJURY_LABEL = {}
-for name, n in INJURY_RANK.items():
-    INJURY_LABEL[n] = name
+INJURY_LABEL = {n: name for name, n in INJURY_RANK.items()}
 ID_COLS = {"crash_record_id", "person_id", "station", "vehicle_id",
            "zipcode", "ems_run_no", "idot_control_no"}
 
-
-def find_root():
-    if os.environ.get("PROJECT_ROOT"):
-        return Path(os.environ["PROJECT_ROOT"]).resolve()
-    here = Path(__file__).resolve().parent
-    for path in [Path.cwd(), here, *here.parents]:
-        if (path / "data" / "raw" / "crashes_2023_2024.csv").exists():
-            return path
-    raise SystemExit("Could not find data/raw/crashes_2023_2024.csv. "
-                     "Run this from the project folder or set PROJECT_ROOT.")
+# The project folder is the folder above scripts/.
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", Path(__file__).resolve().parent.parent)).resolve()
 
 
 def read_csv(path):
@@ -53,7 +43,7 @@ def show_missing(df, title):
             print(f"{col:<36} {n:10,} {pct(n, len(df)):>10}")
 
 
-raw = find_root() / "data" / "raw"
+raw = PROJECT_ROOT / "data" / "raw"
 crashes = read_csv(raw / "crashes_2023_2024.csv")
 people = read_csv(raw / "people_2023_2024.csv")
 noaa = read_csv(raw / "noaa_usw00094846.csv")

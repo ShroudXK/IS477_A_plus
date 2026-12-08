@@ -11,9 +11,7 @@ from pathlib import Path
 
 import requests
 
-# Find the project root from this script's own location.
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 
 # Direct Box links and expected SHA-256 hashes for the 2026-11-16 snapshot.
@@ -37,14 +35,8 @@ CHUNK_SIZE = 1024 * 1024  # 1 MB at a time
 
 def sha256_of_file(path):
     """Return the SHA-256 hash of a file, reading it in chunks."""
-    hasher = hashlib.sha256()
     with open(path, "rb") as f:
-        while True:
-            chunk = f.read(CHUNK_SIZE)
-            if not chunk:
-                break
-            hasher.update(chunk)
-    return hasher.hexdigest()
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def download_file(url, dest):

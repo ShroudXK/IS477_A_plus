@@ -197,6 +197,41 @@ Tables: [`q3_by_age_group.csv`](results/q3_by_age_group.csv), [`q3_age_coverage.
 
 The SHA-256 of every results CSV is in [`results/results_sha256.txt`](results/results_sha256.txt). The CSV files are byte-identical on Linux, Windows, and macOS. The PNG figures are regenerated identically on the same system, but their bytes can differ slightly between operating systems because of font rendering, so compare the CSV files when checking our results.
 
+### Q4: Do injury proportions by road user type differ between wet and dry days?
+
+We found no clear evidence that injury proportions differed between wet and dry days among drivers, passengers, pedestrians, or cyclists involved in reported Chicago crashes in 2023–2024. The estimated injury proportions were lower on wet days for drivers, passengers, and cyclists, and higher for pedestrians. All four 95% confidence intervals for the differences included zero.
+
+| Road user type | Dry days: injured / known (%) | Wet days: injured / known (%) | Wet minus dry (percentage points; 95% CI) |
+| --- | ---: | ---: | ---: |
+| Drivers | 17,098 / 241,222 (7.09%) | 9,725 / 140,291 (6.93%) | −0.16 [−0.38, +0.07] |
+| Passengers | 8,866 / 62,821 (14.11%) | 4,892 / 36,195 (13.52%) | −0.60 [−1.23, +0.03] |
+| Pedestrians | 3,464 / 3,959 (87.50%) | 2,156 / 2,450 (88.00%) | +0.50 [−1.19, +2.19] |
+| Cyclists | 2,199 / 3,024 (72.72%) | 948 / 1,341 (70.69%) | −2.02 [−4.75, +0.70] |
+
+Both charts use the same 0–100% scale. Pedestrians had the highest injury proportion on both wet and dry days, followed by cyclists, passengers, and drivers.
+
+```mermaid
+xychart-beta
+    title "Injury proportions on dry days"
+    x-axis [Drivers, Passengers, Pedestrians, Cyclists]
+    y-axis "Injured (%)" 0 --> 100
+    bar [7.09, 14.11, 87.50, 72.72]
+```
+
+```mermaid
+xychart-beta
+    title "Injury proportions on wet days"
+    x-axis [Drivers, Passengers, Pedestrians, Cyclists]
+    y-axis "Injured (%)" 0 --> 100
+    bar [6.93, 13.52, 88.00, 70.69]
+```
+
+We used the same four road user groups and injury definition as Q2. Of 491,892 people, 501 were outside those groups and 88 within those groups had unknown injury status, leaving 491,303 people. For each road user and weather group, we divided the number injured by the number with known injury status. Wet days had measurable precipitation at O'Hare. The 79 days with only trace precipitation counted as dry in the main analysis.
+
+We grouped observations by crash date when estimating uncertainty because people involved in the same crash or crashes on the same day may share conditions. The joint test for a wet versus dry difference across the four groups gave p = 0.202. The test of whether the wet versus dry difference varied by road user type gave p = 0.231. Excluding trace days did not change the conclusion. Cyclists had the largest estimated gap, at 2.02 percentage points lower on wet days, but also the widest confidence interval.
+
+Q1 found more reported crashes per day on wet days. Q4 asks a different question: among people already involved in reported crashes, what share were injured? The results do not tell us how precipitation affects injury risk per trip.
+
 ## Current status
 
 Data acquisition, quality assessment, cleaning, integration, and the Q1 analysis are finished and run end to end with `scripts/run_all.py`. The post-integration quality assessment and the Q3 analysis are also finished. The Q2 and Q4 analyses (`scripts/analyze_q2.py` and `analyze_q4.py`, which `run_all.py` will pick up automatically) and the final report are in progress. The project plan is in [`ProjectPlan.md`](ProjectPlan.md), and the Milestone 3 status report is in [`StatusReport.md`](StatusReport.md).

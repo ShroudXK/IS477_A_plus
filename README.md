@@ -8,9 +8,19 @@ This is the public repository for our IS 477 group project.
 - **Yifei Zhang:** Led the [raw data quality assessment](scripts/Data%20quality%20Assessment.py), checked the [integrated data](scripts/analyze_q0_quality.py), and led the [Q3 analysis](scripts/analyze_q3.py) of injuries by age group.
 - **Jiacheng Lin:** Led Q4, comparing injury proportions by road user type on wet and dry days, and brought the team's methods and findings together in the final report.
 
-## Overview
+## Summary
 
-This project looks at how daily weather and driving conditions are related to traffic crashes and injuries in Chicago. We combine two Chicago Data Portal datasets on reported crashes and the people involved in them, covering 2023–2024, with daily weather observations from the NOAA GHCN-Daily station at O'Hare International Airport. Our aim is to see whether crashes happen more often, or lead to more injuries, on days with certain weather conditions, and whether injury patterns differ by roadway user type and age group.
+This project examines how daily precipitation is associated with reported traffic crashes and injuries in Chicago in 2023 and 2024. We wanted to answer two questions that are easy to confuse: whether more crashes are reported on days with precipitation, and whether people involved in those crashes are more likely to be injured. The first question counts reported crashes per calendar day. The second looks at the share of recorded crash participants who were injured. We also compared injury proportions across road user types and age groups to understand who was most often injured among people already involved in a reported crash.
+
+We combined two Chicago Data Portal datasets, Traffic Crashes – Crashes and Traffic Crashes – People, with NOAA daily weather observations from O'Hare International Airport. Our fixed snapshot contains 222,810 crash records and 491,892 person records. The weather data cover all 731 days in the study period. We linked people to crashes by crash ID and assigned weather using the official crash date. A day was classified as wet if O'Hare recorded measurable precipitation. In the main analysis, the 79 days with only trace precipitation counted as dry. Keeping the trace flag allowed us to check whether that choice affected the results.
+
+Chicago averaged 314.3 reported crashes per day on wet days and 299.5 on dry days, a difference of about 15 crashes per day. Among people involved in reported crashes, injury proportions varied substantially by road user type. Pedestrians had the highest injury proportion at 87.7%, followed by cyclists at 72.1%, passengers at 13.9%, and drivers at 7.0%. Drivers still had the highest number of injured people because they were by far the largest group. Counts and proportions therefore answer different questions: one describes how many people were injured, and the other describes how common injury was within a group.
+
+Among people with a known age, the injury proportion was highest for those under 18 at 18.7%. Younger crash participants were more often passengers, which explained part of the age pattern. When the analysis used a common mix of road user types across age groups, the estimated injury proportion for those under 18 dropped to 13.9%. Nearly 30% of people did not have a usable age, so the age comparisons describe participants whose age was available.
+
+The ranking by road user type stayed the same on wet and dry days. The Q4 analysis found no clear evidence of a wet versus dry difference in injury proportions across the four groups (joint p = 0.202). Excluding trace days did not change that conclusion. Cyclists had the largest estimated difference, at 2.02 percentage points lower on wet days, but also the widest confidence interval. The cyclist result therefore remains uncertain.
+
+Together, these findings show why daily crash frequency and injury proportions among crash participants should be reported separately. More crashes were reported on wet days, but that did not translate into a clear difference in the share of recorded crash participants who were injured within each road user group. The results describe reported crashes and use weather from one station. They cannot establish what caused a crash or estimate how precipitation changes injury risk per trip.
 
 ## Research questions
 

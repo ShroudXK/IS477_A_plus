@@ -390,6 +390,34 @@ One row per weekday (Monday to Sunday): number of dry and wet days (`dry_days`, 
 
 `q1_daily_crashes_wet_vs_dry.png` (box plot of daily crashes, wet vs dry), `q1_mean_crashes_by_precipitation.png` (mean daily crashes by precipitation group), and `q1_mean_crashes_by_weekday.png` (mean daily crashes by weekday, wet vs dry).
 
+### `q0_quality_checks.csv`
+
+One row per post-integration quality check, produced by `scripts/analyze_q0_quality.py`. `dimension` is Accuracy (check IDs A1-A7), Completeness (C1-C6), Timeliness (T1-T6), or Consistency (S1-S21). `table` names the integrated table or tables checked (plus `crashes_clean` for the police notification time and the acquisition log for the snapshot time). `check` describes the check; `count` is the number of rows or days that meet it, `denominator` is the number checked, and `percent` = 100 x `count` / `denominator` (2 decimals; blank when there is no denominator). `result` gives extra detail, and `handling` says how the issue was handled in cleaning and integration or why it is acceptable.
+
+### `q0_quality_completeness.csv`
+
+One row per column of `person_level.csv`, `crash_level.csv`, and `daily.csv`: `rows` in the table, number of missing (blank) values (`missing`), and `missing_percent` (2 decimals). Labels such as UNKNOWN are values, not missing.
+
+### `q3_by_age_group.csv`
+
+One row per age group (0-17, 18-24, 25-34, 35-44, 45-54, 55-64, 65+, Unknown), plus All people. `people` is the number of people; `unknown_injury` is the number with a blank injury classification; `known_injury` = `people` - `unknown_injury`; `injured` is the number with `injured` = 1 (REPORTED, NOT EVIDENT; NONINCAPACITATING INJURY; INCAPACITATING INJURY; or FATAL); `not_injured` is the number with NO INDICATION OF INJURY; `injury_proportion` = `injured` / `known_injury`; `ci_low_95` and `ci_high_95` are the 95% Wilson score interval. The Unknown row is listed for reference and is not part of the age-group comparison. Proportions are rounded to 4 decimals.
+
+### `q3_age_coverage.csv`
+
+One row per age status: known age, missing age (blank in the source), and invalid age (set to missing in cleaning). Columns: `people`, `share_of_people_percent`, `unknown_injury`, `known_injury`, `injured`, `injury_proportion`, and `hit_and_run_percent`, the share of people whose crash has `hit_and_run_i` = Y in `crashes_clean.csv` (a blank hit-and-run flag is not counted as Y).
+
+### `q3_by_age_and_person_type.csv`
+
+One row per age group (known ages only) and person type (DRIVER, PASSENGER, PEDESTRIAN, BICYCLE, and OTHER = NON-MOTOR VEHICLE and NON-CONTACT VEHICLE), for people with a known injury status. `known_injury`, `injured`, `injury_proportion`, and `share_of_age_group` (the person type's share of the age group).
+
+### `q3_tests.csv`
+
+One row per statistic (`measure`), with `value` and, where it applies, a `p_value` (4 significant digits; `<1e-300` when smaller). Measures: the number of people in the analysis (known age and known injury status); chi-square tests of age group by injured status for all people and for drivers only, with degrees of freedom and Cramer's V; a chi-square test of known vs unknown age by injured status; a sensitivity check of the 0-17 proportion without the 503 drivers recorded as age 1-15; and the injury proportion of each age group standardized to the overall person-type mix (each person type's rate in the age group weighted by that person type's share of all people in the analysis).
+
+### Figures (Q3)
+
+`q3_injury_proportion_by_age_group.png` (bar chart of the injury proportion by age group with 95% Wilson intervals, the number of people with known injury status under each bar, and a dashed line for all people with a known age).
+
 ## Sources for column meanings
 
 - Chicago Data Portal column metadata: https://data.cityofchicago.org/api/views/85ca-t3if/columns.json and https://data.cityofchicago.org/api/views/u6pd-qa9d/columns.json (read 7 December 2026).

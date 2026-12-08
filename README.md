@@ -71,7 +71,7 @@ The workflow is a chain of separate, single-purpose scripts, run in this order b
 | 2. Assess quality | [`scripts/Data quality Assessment.py`](scripts/Data%20quality%20Assessment.py) | `data/raw/` | Printed quality report (read-only) |
 | 3. Clean | [`scripts/clean_data.py`](scripts/clean_data.py) | `data/raw/` | `data/clean/` + `cleaning_summary.json` |
 | 4. Integrate | [`scripts/integrate_data.py`](scripts/integrate_data.py) | `data/clean/` | `data/integrated/` + `integration_summary.json` |
-| 5. Analyze | every `scripts/analyze_q*.py`, in name order (now [`analyze_q1.py`](scripts/analyze_q1.py)) | `data/integrated/` | `results/q*_*.csv`, `results/q*_*.png`, `results/results_sha256.txt` |
+| 5. Analyze | every `scripts/analyze_q*.py`, in name order (now [`analyze_q0_quality.py`](scripts/analyze_q0_quality.py), [`analyze_q1.py`](scripts/analyze_q1.py), and [`analyze_q3.py`](scripts/analyze_q3.py)) | `data/integrated/` | `results/q*_*.csv`, `results/q*_*.png`, `results/results_sha256.txt` |
 
 Steps 3 and 4 check their own results (row counts, join match rates, and the cross-table counts from the quality assessment) and stop with an error if anything is different. The technical details are in [`WorkLog.md`](WorkLog.md) (Data Quality Assessment, Data Cleaning, Data Cleaning (continued), and Data Integration); [`StatusReport.md`](StatusReport.md) holds the concise Milestone 3 interim status report.
 
@@ -128,7 +128,9 @@ scripts/
   Data quality Assessment.py    Step 2: quality assessment of the raw data
   clean_data.py                 Step 3: cleaning
   integrate_data.py             Step 4: integration and cross-table checks
+  analyze_q0_quality.py         Step 5: post-integration quality assessment
   analyze_q1.py                 Step 5: Q1 analysis (daily crashes, wet vs dry days)
+  analyze_q3.py                 Step 5: Q3 analysis (injured people by age group)
 results/               Analysis tables (CSV), figures (PNG), and results_sha256.txt
 .github/workflows/     reproduce.yml: full rerun on Linux, Windows, and macOS
 data/raw/              Checksums and download log; raw CSVs are downloaded here (not committed)
@@ -138,6 +140,17 @@ data/integrated/       person_level, crash_level, and daily tables (CSVs not com
 ```
 
 ## Results
+
+### Post-integration data quality assessment (Yifei Zhang)
+
+I checked the quality of the integrated tables (`person_level.csv`, `crash_level.csv`, and `daily.csv`) with the same four headings I used for the raw files: accuracy, completeness, timeliness, and consistency. The checks are in [`scripts/analyze_q0_quality.py`](scripts/analyze_q0_quality.py). Every check, with its count, denominator, result, and how the issue was handled, is in [`q0_quality_checks.csv`](results/q0_quality_checks.csv) (check IDs A1-A7, C1-C6, T1-T6, S1-S21), and the missing-value count for every column of the three tables is in [`q0_quality_completeness.csv`](results/q0_quality_completeness.csv).
+
+- **Accuracy.** No cleaned age is outside 0-110, all non-blank `injury_classification` values are official categories, and `injuries_total` equals the sum of its four injury components in all 222,301 crashes that have it. A few small issues remain. 503 drivers (0.13% of drivers) are recorded as age 1-15, which is implausible; I kept them as recorded, and leaving them out changes the 0-17 injury proportion by less than 0.1 percentage point. 364 crashes (0.16%) have a posted speed limit of 0 mph; I kept them because no research question uses speed. 23 people have an age over 100 (maximum 110); they are kept and all fall in 65+.
+- **Completeness.** The largest gap is age: 145,664 of 491,892 people (29.61%) have no usable age, 143,698 blank in the source plus 1,966 invalid ages set to missing in cleaning. These people are not imputed; Q3 reports them as an "Unknown" age group. `injury_classification` is blank for 101 people (0.02%), who are left out of injury proportions rather than counted as not injured. 509 crashes (0.23%) have no People rows, and their people counts stay blank, not 0. Coordinates are missing for 2,239 crashes (1.00%). Weather and all join keys are complete.
+- **Timeliness.** All crash times fall between 2023-01-01 00:00 and 2024-12-31 23:47, and the daily table has all 731 days of 2023-2024, each with at least one crash. The snapshot was downloaded on 2026-11-16 (UTC), 685 days after the study period ended, and no record was reported to the police after the download, so late reports are included. The police were notified more than 24 hours after the crash in 21,493 crashes (9.65%), more than 30 days later in 372, and in 2025 in 139. We use the crash date, not the notification date.
+- **Consistency.** There are no duplicate keys. Every person matches a crash (491,892 / 491,892), every crash and person has an O'Hare weather row, and 222,301 of 222,810 crashes (99.77%) have people. The weather values for the same day agree across the three tables, daily and crash-level counts add up to the person table, `age_group` matches `age`, and `wet_day` equals `prcp_mm` > 0 in every row of every table (260 wet and 471 dry days, with the 79 trace days counted as dry). The cross-table disagreements flagged by integration are unchanged: 25 crashes with different timestamps, 240 where `injuries_total` differs from the injured people, 3 severity disagreements, 3 with blank severity but people listed, and 76 with unknown-injury people (340 crashes in `cross_table_review.csv`). The officer's weather and the O'Hare daily value often differ, which is expected because one is recorded at the crash time and place and the other is a daily total from one station: 2,232 of 25,149 crashes (8.88%) with precipitation-type weather recorded by the officer fall on dry O'Hare days, and 46,816 of 171,690 crashes (27.27%) recorded as CLEAR fall on wet O'Hare days.
+
+Overall, the integrated tables are suitable for the four research questions if age missingness and unknown injuries are handled explicitly, as in Q3.
 
 ### Q1: Daily crashes on days with and without precipitation (Eric Xu)
 
@@ -151,11 +164,27 @@ Tables: [`q1_summary.csv`](results/q1_summary.csv), [`q1_tests.csv`](results/q1_
 ![Mean daily crashes by precipitation amount](results/q1_mean_crashes_by_precipitation.png)
 ![Mean daily crashes by weekday, wet vs dry](results/q1_mean_crashes_by_weekday.png)
 
+### Q3: Injured people by age group (Yifei Zhang)
+
+I used `data/integrated/person_level.csv` (491,892 people). A person is **injured** if `injury_classification` is REPORTED, NOT EVIDENT; NONINCAPACITATING INJURY; INCAPACITATING INJURY; or FATAL (`injured` = 1). The 101 people with a blank injury classification are left out of the proportions. I used the age groups already created in cleaning: 0-17, 18-24, 25-34, 35-44, 45-54, 55-64, and 65+. The 145,664 people with no usable age (29.61%) are reported as "Unknown" and left out of the age-group proportions, which leaves 346,226 people with both a known age and a known injury status.
+
+The proportion of injured people is highest for ages 0-17 (**18.7%**, 95% CI 18.2-19.2%), then falls with age: 14.1% for 18-24, 13.2% for 25-34, 11.9% for 35-44, and **11.2%** for 45-54, the lowest. It rises slightly for older people, to 11.9% for 55-64 and 12.3% for 65+. Among people with a known age, 13.0% were injured. The differences between age groups are statistically significant (chi-square = 998.5, df = 6, p = 1.9e-212), but the association is weak (Cramer's V = 0.054).
+
+Part of the high 0-17 proportion comes from who is in that group: 79.6% of people aged 0-17 are passengers, and 5.8% are pedestrians, cyclists, or other non-motor users, who are injured much more often. When each age group is reweighted to the overall mix of person types, the 0-17 proportion drops to 13.9%, close to 18-24 (13.6%) and 25-34 (13.7%). Among drivers only, the proportion falls steadily from 10.9% (0-17) to about 8.6% (45-54 and older).
+
+The Unknown age group has a much lower injury proportion, **3.2%**. People with a missing age are also more often in crashes marked as hit-and-run (55.8% of all 145,664 people with no usable age; 56.3% of the 143,698 blank in the source and 14.7% of the 1,966 invalid ages set to missing, compared with 15.7% of people with a known age). Missing age is therefore not random, so the age-group proportions describe people whose age was recorded.
+
+These are associations in reported crashes, not causal effects. People in crashes that were not reported to the police are not in the data.
+
+Tables: [`q3_by_age_group.csv`](results/q3_by_age_group.csv), [`q3_age_coverage.csv`](results/q3_age_coverage.csv), [`q3_by_age_and_person_type.csv`](results/q3_by_age_and_person_type.csv), [`q3_tests.csv`](results/q3_tests.csv). Figure:
+
+![Proportion of injured people by age group](results/q3_injury_proportion_by_age_group.png)
+
 The SHA-256 of every results CSV is in [`results/results_sha256.txt`](results/results_sha256.txt). The CSV files are byte-identical on Linux, Windows, and macOS. The PNG figures are regenerated identically on the same system, but their bytes can differ slightly between operating systems because of font rendering, so compare the CSV files when checking our results.
 
 ## Current status
 
-Data acquisition, quality assessment, cleaning, integration, and the Q1 analysis are finished and run end to end with `scripts/run_all.py`. The post-integration quality assessment, the Q2-Q4 analyses (`scripts/analyze_q2.py` to `analyze_q4.py`, which `run_all.py` will pick up automatically), and the final report are in progress. The project plan is in [`ProjectPlan.md`](ProjectPlan.md), and the Milestone 3 status report is in [`StatusReport.md`](StatusReport.md).
+Data acquisition, quality assessment, cleaning, integration, and the Q1 analysis are finished and run end to end with `scripts/run_all.py`. The post-integration quality assessment and the Q3 analysis are also finished. The Q2 and Q4 analyses (`scripts/analyze_q2.py` and `analyze_q4.py`, which `run_all.py` will pick up automatically) and the final report are in progress. The project plan is in [`ProjectPlan.md`](ProjectPlan.md), and the Milestone 3 status report is in [`StatusReport.md`](StatusReport.md).
 
 ## License
 

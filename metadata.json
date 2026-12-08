@@ -125,6 +125,13 @@
       "contentUrl": "https://github.com/ShroudXK/IS477_A_plus/tree/main/results",
       "encodingFormat": "text/csv",
       "description": "Q1 tables (q1_summary.csv, q1_tests.csv, q1_by_precipitation.csv, q1_by_weekday.csv) and PNG figures produced by scripts/analyze_q1.py. SHA-256 values are in results/results_sha256.txt."
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Post-integration quality assessment and Q3 analysis results (tables and figures)",
+      "contentUrl": "https://github.com/ShroudXK/IS477_A_plus/tree/main/results",
+      "encodingFormat": "text/csv",
+      "description": "Quality checks by dimension (q0_quality_checks.csv, q0_quality_completeness.csv) produced by scripts/analyze_q0_quality.py, and Q3 tables (q3_by_age_group.csv, q3_age_coverage.csv, q3_by_age_and_person_type.csv, q3_tests.csv) and figure produced by scripts/analyze_q3.py. SHA-256 values are in results/results_sha256.txt."
     }
   ],
   "variableMeasured": [

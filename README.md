@@ -1,6 +1,12 @@
 # Chicago Traffic Safety: Weather, Crash Frequency, and Injury Patterns
 
 This is the public repository for our IS 477 group project.
+## Contributors
+
+- **Eric Xu:** Continued data cleaning, integrated the datasets, built the [workflow runner](scripts/run_all.py), and led [Q1](scripts/analyze_q1.py).
+- **Jacob Lee:** Led the initial [data cleaning](scripts/clean_data.py) and the [Q2 analysis](scripts/analyze_q2.py) of injuries by road user type.
+- **Yifei Zhang:** Led the [raw data quality assessment](scripts/Data%20quality%20Assessment.py), checked the [integrated data](scripts/analyze_q0_quality.py), and led the [Q3 analysis](scripts/analyze_q3.py) of injuries by age group.
+- **Jiacheng Lin:** Led Q4, comparing injury proportions by road user type on wet and dry days, and brought the team's methods and findings together in the final report.
 
 ## Overview
 
@@ -50,16 +56,8 @@ This script downloads the files from Box into `data/raw/` and verifies every SHA
 
 A day is **wet** (`wet_day` = 1) only when the measured precipitation at O'Hare, `prcp_mm`, is greater than 0 mm. NOAA records some days as a **trace** of precipitation (flag `T`, too little to measure, stored as 0 mm). In this snapshot 79 of the 731 days are trace days, and we count them as **dry** (`wet_day` = 0). This gives 260 wet days and 471 dry days (392 with no precipitation and 79 with a trace). The flag `prcp_trace` keeps trace days identifiable, and the Q1 analysis also reports them as their own group. See [`data_dictionary.md`](data_dictionary.md).
 
-## Team
 
-| Team member | Role |
-| --- | --- |
-| Eric Xu | Data Cleaning (continued); Data Integration |
-| Jacob Lee | Data Cleaning |
-| Yifei Zhang | Data Quality Assessment |
-| Jiacheng Lin | Final data report |
 
-All members will also review the integrated data, analysis, and final deliverables. Each member will lead the analysis for one of the four research questions.
 
 ## Workflow
 
@@ -232,9 +230,29 @@ We grouped observations by crash date when estimating uncertainty because people
 
 Q1 found more reported crashes per day on wet days. Q4 asks a different question: among people already involved in reported crashes, what share were injured? The results do not tell us how precipitation affects injury risk per trip.
 
-## Current status
+## Challenges
 
-Data acquisition, quality assessment, cleaning, integration, and the Q1 analysis are finished and run end to end with `scripts/run_all.py`. The post-integration quality assessment and the Q3 analysis are also finished. The Q2 and Q4 analyses (`scripts/analyze_q2.py` and `analyze_q4.py`, which `run_all.py` will pick up automatically) and the final report are in progress. The project plan is in [`ProjectPlan.md`](ProjectPlan.md), and the Milestone 3 status report is in [`StatusReport.md`](StatusReport.md).
+**Matching citywide crashes to one weather station.** NOAA provides one daily observation from O'Hare, while the police records describe crashes at different times and locations. A crash classified as occurring on a wet day might have happened before precipitation began or in a neighborhood that stayed dry. In the [post-integration checks](results/q0_quality_checks.csv), 27.27% of crashes coded CLEAR by the reporting officer occurred on days classified as wet at O'Hare. This does not necessarily mean that either source is wrong. The measurements describe different places and time windows. We kept both and used the station record consistently to classify days.
+
+**Choosing the right denominator.** Q1 counts reported crashes per day. Q2 through Q4 examine injury proportions among people involved in those crashes. We do not know how many people traveled on wet and dry days, how far they went, or how many crashes were never reported. A higher count on wet days could reflect differences in traffic volume, travel behavior, or crash risk. Without exposure data, we cannot separate those explanations or estimate injury risk per trip. This is also why the Q1 and Q4 findings can differ without contradicting each other.
+
+**Handling missing and conflicting records.** We retained 509 crashes without matching People records for the daily crash analysis, but those crashes could not contribute to the person-level injury proportions. We excluded unknown injury classifications rather than assuming no injury. Age posed a larger challenge because nearly 30% of people did not have a usable age. Missing age was also related to crash circumstances, so the people with known ages may not represent everyone involved in a reported crash. When crash and person records gave different timestamps or injury totals, we used a documented rule or flagged the discrepancy instead of guessing. The [cross-table review](data/integrated/cross_table_review.csv) preserves those cases for inspection.
+
+**Interpreting the uncertainty.** People in the same crash, and people in different crashes on the same day, can share conditions. Q4 accounts for this when estimating uncertainty by crash date. It does not account for related conditions across several days, such as a storm that lasts through a weekend. The wet and dry comparisons also do not adjust for seasonal differences, traffic, or roadway conditions. The pedestrian and cyclist groups were smaller, which made their estimates less precise. Finally, the binary injury measure combines several severity categories, so it does not say whether serious injuries varied with weather.
+
+**Keeping the results repeatable.** Because the public datasets change over time, rerunning the original downloads later could give different results. We documented a frozen snapshot in the [acquisition log](data/raw/acquisition_log.json) and recorded the [checksums](data/raw/checksums.sha256). Keeping the inputs fixed lets another reader distinguish a difference caused by updated source records from a difference caused by the cleaning or analysis.
+
+## Future Work
+
+**Measure weather closer to each crash.** A follow-up could link hourly station records or local radar estimates to the reported crash time and location. This would help distinguish precipitation near a crash from precipitation that fell elsewhere in Chicago or at another time of day. We could compare those estimates with the weather and road surface conditions recorded by officers and examine rain, snow, and ice separately. Some crashes do not have usable coordinates, so the follow-up should report how many can be linked and whether the linked crashes differ from the full set of reported crashes.
+
+**Add a measure of travel exposure.** Vehicle counts, pedestrian and bicycle counters, and travel surveys could help estimate how much people travel under different weather conditions. Combining these measures with crash records by time and location could support estimates of crashes or injuries per trip or mile. This would help distinguish a reduction in how much people cycle on wet days from a change in how risky a cycling trip is. Exposure data may be less complete for some modes or neighborhoods, so a follow-up should document where the estimates are reliable and where comparisons are limited.
+
+**Compare more similar conditions.** A follow-up could account for month, weekday, time of day, roadway characteristics, and traffic when comparing wet and dry conditions. Reporting those adjusted comparisons alongside the current estimates would show how much the results depend on differences between the two sets of days. Adding more years could improve precision for cyclists and pedestrians and show whether the patterns are consistent over time. With more observations, we could also examine serious and fatal injuries separately. Resampling weeks or storm periods would help test how sensitive the results are to related weather conditions across consecutive days.
+
+**Investigate why some information is missing.** The [Q3 coverage results](results/q3_age_coverage.csv) show that people with missing ages differed from those with known ages. Future work could examine whether age recording varies by road user type, hit-and-run status, weather, or year. We could then test how the age findings change under different assumptions about people whose ages were not recorded. A separate review of the reporting process could clarify why some crashes have no matching People records and why some injury counts disagree. Understanding how these gaps arise would help determine whether they can be addressed in a future analysis.
+
+**Carry forward the counting rules and data checks.** One lesson from this project is that the unit of analysis needs to be clear before a comparison is made. Keeping separate daily, crash, and person tables helped us avoid mixing denominators. Future versions should keep these tables separate and publish the inclusion rules and sample sizes with each result. They should also check that people are counted once, that weather is linked using the official crash date, and that missing outcomes are not automatically recorded as no injury. This would make later updates easier to review and help readers see whether a change reflects a new traffic pattern or a change in the data or methods.
 
 ## License
 

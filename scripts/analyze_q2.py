@@ -53,11 +53,12 @@ def main():
 
     summary["ci_lower"] = [lower for lower, upper in intervals]
     summary["ci_upper"] = [upper for lower, upper in intervals]
-
+    
     summary.to_csv(
         RESULTS / "q2_by_road_user.csv",
         index=False,
-        float_format="%.6f")
+        float_format="%.6f",
+        lineterminator="\n")
 
     coverage = pd.DataFrame({
         "category": [
@@ -75,7 +76,8 @@ def main():
 
     coverage.to_csv(
         RESULTS / "q2_coverage.csv",
-        index=False)
+        index=False,
+        lineterminator="\n")
 
     contingency = summary[["injured", "not_injured"]].to_numpy()
 
@@ -94,10 +96,11 @@ def main():
         "p_value": [p_value],
         "cramers_v": [cramers_v],
         "sample_size": [n]})
-
+    
     tests.to_csv(
         RESULTS / "q2_tests.csv",
-        index=False)
+        index=False,
+        lineterminator="\n")
 
     percentages = summary["injury_percentage"].to_numpy()
 

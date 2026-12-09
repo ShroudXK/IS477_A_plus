@@ -147,14 +147,14 @@ We retain three analysis tables: a crash-level table with one row per crash, a p
 
 ## Gaps
 
-Several earlier gaps have now been checked, and a few items remain.
+The earlier gaps have now been checked and closed.
 
 Weather Data Coverage: The NOAA O'Hare file has complete daily observations for all 731 days in 2023–2024, including 2024-02-29, with no missing PRCP, TMAX, TMIN, SNOW, or SNWD values. We still treat these observations as a city-wide daily summary, not the exact condition at the crash time or location.
 
-Data Quality: Pre-integration quality has been assessed for accuracy, completeness, timeliness, and consistency; the findings are in [`WorkLog.md`](WorkLog.md). The post-integration four-dimension quality assessment of the combined tables is still outstanding and is scheduled for November 21.
+Data Quality: Pre-integration quality was assessed for accuracy, completeness, timeliness, and consistency; the findings are in [`WorkLog.md`](WorkLog.md) and [`results/raw_quality_assessment.txt`](results/raw_quality_assessment.txt). The post-integration four-dimension assessment of the combined tables is done and is in [`results/q0_quality_checks.csv`](results/q0_quality_checks.csv).
 
 Data Integration: Joins have been validated. Every person matches a crash (491,892 / 491,892, 100%), every crash date matches an O'Hare weather day (222,810 / 222,810, 100%), and 99.77% of crashes (222,301 / 222,810) have at least one person. The remaining 509 crashes are kept in daily counts, and a 340-row review list records cross-table disagreements.
 
-Workflow and Reproducibility: `scripts/run_all.py` now automates acquisition, quality assessment, cleaning, and integration from a fresh clone, with SHA-256 checks and pinned dependencies. Analysis scripts, a data dictionary, and machine-readable metadata are still needed.
+Workflow and Reproducibility: `scripts/run_all.py` automates acquisition, quality assessment, cleaning, integration, and analysis from a fresh clone, with SHA-256 checks and pinned dependencies. The analysis scripts, the data dictionary, and the machine-readable metadata are done.
 
-We will continue to address the remaining gaps as we work with the datasets and document any important decisions or changes in our GitHub repository.
+We documented the important decisions and changes in our GitHub repository.

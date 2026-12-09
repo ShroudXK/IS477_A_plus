@@ -216,7 +216,7 @@ Tables: [`q3_by_age_group.csv`](results/q3_by_age_group.csv), [`q3_age_coverage.
 
 The SHA-256 of every results CSV is in [`results/results_sha256.txt`](results/results_sha256.txt). The CSV files are byte-identical on Linux, Windows, and macOS. The PNG figures are regenerated identically on the same system, but their bytes can differ slightly between operating systems because of font rendering, so compare the CSV files when checking our results.
 
-### Q4: Do injury proportions by road user type differ between wet and dry days?
+### Q4: Do injury proportions by road user type differ between wet and dry days? (Jiacheng Lin)
 
 We found no clear evidence that injury proportions differed between wet and dry days among drivers, passengers, pedestrians, or cyclists involved in reported Chicago crashes in 2023–2024. The estimated injury proportions were lower on wet days for drivers, passengers, and cyclists, and higher for pedestrians. All four 95% confidence intervals for the differences included zero.
 
@@ -237,7 +237,7 @@ We grouped observations by crash date when estimating uncertainty because people
 
 Q1 found more reported crashes per day on wet days. Q4 asks a different question: among people already involved in reported crashes, what share were injured? The results do not tell us how precipitation affects injury risk per trip.
 
-**Q4 files:** [Analysis script](scripts/analyze_q4.py) · [Results table](results/q4_by_road_user_and_weather.csv)
+**Q4 files:** [Analysis script](scripts/analyze_q4.py) · [Results table](results/q4_by_road_user_and_weather.csv) · [Coverage](results/q4_coverage.csv) · [Tests](results/q4_tests.csv)
 
 ## Challenges
 

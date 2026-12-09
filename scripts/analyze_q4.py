@@ -107,7 +107,8 @@ def plot(table):
         ax.set_axisbelow(True)
     fig.suptitle("Injuries in reported Chicago crashes on wet and dry days, 2023–2024")
     fig.tight_layout()
-    fig.savefig(RESULTS / "q4_injury_proportions_wet_dry.png", dpi=150)
+    # Same settings as the Q1 and Q3 figures, so the PNG is identical on every rerun.
+    fig.savefig(RESULTS / "q4_injury_proportions_wet_dry.png", dpi=120, metadata={"Software": None})
     plt.close(fig)
 
 

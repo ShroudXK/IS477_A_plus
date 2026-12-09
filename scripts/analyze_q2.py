@@ -2,6 +2,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")  # no screen needed; same backend on every OS
 import matplotlib.pyplot as plt
 from scipy.stats import chi2_contingency
 
@@ -153,10 +156,11 @@ def main():
 
     fig.tight_layout()
 
+    # Same settings as the Q1 and Q3 figures, so the PNG is identical on every rerun.
     fig.savefig(
         RESULTS / "q2_injury_proportion_by_road_user.png",
-        dpi=150,
-        bbox_inches="tight")
+        dpi=120,
+        metadata={"Software": None})
 
     plt.close(fig)
 

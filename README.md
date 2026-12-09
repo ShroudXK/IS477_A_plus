@@ -1,6 +1,7 @@
 # Chicago Traffic Safety: Weather, Crash Frequency, and Injury Patterns
 
 This is the public repository for our IS 477 group project.
+
 ## Contributors
 
 - **Eric Xu:** Continued data cleaning, integrated the datasets, built the [workflow runner](scripts/run_all.py), and led [Q1](scripts/analyze_q1.py).
@@ -75,7 +76,6 @@ This script downloads the files from Box into `data/raw/` and verifies every SHA
 ## Key definition: wet and dry days
 
 A day is **wet** (`wet_day` = 1) only when the measured precipitation at O'Hare, `prcp_mm`, is greater than 0 mm. NOAA records some days as a **trace** of precipitation (flag `T`, too little to measure, stored as 0 mm). In this snapshot 79 of the 731 days are trace days, and we count them as **dry** (`wet_day` = 0). This gives 260 wet days and 471 dry days (392 with no precipitation and 79 with a trace). The flag `prcp_trace` keeps trace days identifiable, and the Q1 analysis also reports them as their own group. See [`data_dictionary.md`](data_dictionary.md).
-
 
 ## Data quality (Yifei Zhang)
 
@@ -256,8 +256,6 @@ data/integrated/       person_level, crash_level, and daily tables (CSVs not com
 ```
 
 ## Findings
-
-
 
 ### Q1: Daily crashes on days with and without precipitation (Eric Xu)
 

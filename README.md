@@ -300,11 +300,7 @@ The left panel of the figure shows the injury proportion on dry and wet days for
 
 ![Q4: Injury proportions on wet and dry days](results/q4_injury_proportions_wet_dry.png)
 
-We used the same four road user groups and injury definition as Q2. Of 491,892 people, 501 were outside those groups and 88 within those groups had unknown injury status, leaving 491,303 people. For each road user and weather group, we divided the number injured by the number with known injury status. Wet days had measurable precipitation at O'Hare. The 79 days with only trace precipitation counted as dry in the main analysis.
-
-We grouped observations by crash date when estimating uncertainty because people involved in the same crash or crashes on the same day may share conditions. The joint test for a wet versus dry difference across the four groups gave p = 0.202. The test of whether the wet versus dry difference varied by road user type gave p = 0.231. Excluding trace days did not change the conclusion. Cyclists had the largest estimated gap, at 2.02 percentage points lower on wet days, but also the widest confidence interval.
-
-Q1 found more reported crashes per day on wet days. Q4 asks a different question: among people already involved in reported crashes, what share were injured? The results do not tell us how precipitation affects injury risk per trip.
+We used the same four road user groups and injury definition as Q2 (491,303 people). Wet days had measurable precipitation at O'Hare, and the 79 trace-only days counted as dry. We grouped observations by crash date when estimating uncertainty, because crashes on the same day share conditions. The joint test for a wet versus dry difference gave p = 0.202, and the test of whether the difference varies by road user type gave p = 0.231. Excluding trace days did not change the conclusion. Cyclists had the largest gap, 2.02 percentage points lower on wet days, but also the widest confidence interval. Q1 found more reported crashes per day on wet days, while Q4 asks what share of people in those crashes were injured. The results do not tell us how precipitation affects injury risk per trip.
 
 **Q4 files:** [Analysis script](scripts/analyze_q4.py) · [Results table](results/q4_by_road_user_and_weather.csv) · [Coverage](results/q4_coverage.csv) · [Tests](results/q4_tests.csv)
 

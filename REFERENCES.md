@@ -28,4 +28,6 @@ Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamenta
 
 Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90-95. https://doi.org/10.1109/MCSE.2007.55. Version used: Matplotlib 3.11.2.
 
+GitHub, Inc. *GitHub Actions* [software]. https://github.com/features/actions. Used to run the full workflow on Linux, Windows, and macOS.
+
 The package versions used in this project are pinned in `requirements.txt` (Python 3.13, pandas 3.1.1, NumPy 2.5.5, requests 2.34.2, SciPy 1.18.1, and Matplotlib 3.11.2).

@@ -390,6 +390,10 @@ One row per weekday (Monday to Sunday): number of dry and wet days (`dry_days`, 
 
 `q1_daily_crashes_wet_vs_dry.png` (box plot of daily crashes, wet vs dry), `q1_mean_crashes_by_precipitation.png` (mean daily crashes by precipitation group), and `q1_mean_crashes_by_weekday.png` (mean daily crashes by weekday, wet vs dry).
 
+### `raw_quality_assessment.txt`
+
+Plain-text report of the quality assessment of the three raw files, written by `scripts/assess_raw_quality.py` (step 2). It has four parts: Crashes, People, NOAA, and Links between datasets. It lists row counts, duplicate and missing-value counts, impossible values (for example the age of -59 and the 17 crashes at coordinates 0,0), the police notification delay, the NOAA date coverage and trace days, and the match rates between the three files. It is a text report, not a table, and it is checked by the same `git diff` step as the other results.
+
 ### `q0_quality_checks.csv`
 
 One row per post-integration quality check, produced by `scripts/analyze_q0_quality.py`. `dimension` is Accuracy (check IDs A1-A7), Completeness (C1-C6), Timeliness (T1-T6), or Consistency (S1-S21). `table` names the integrated table or tables checked (plus `crashes_clean` for the police notification time and the acquisition log for the snapshot time). `check` describes the check; `count` is the number of rows or days that meet it, `denominator` is the number checked, and `percent` = 100 x `count` / `denominator` (2 decimals; blank when there is no denominator). `result` gives extra detail, and `handling` says how the issue was handled in cleaning and integration or why it is acceptable.

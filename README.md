@@ -93,7 +93,7 @@ The workflow is a chain of separate, single-purpose scripts, run in this order b
 | Step | Script | Input | Output |
 | --- | --- | --- | --- |
 | 1. Acquire and verify | [`scripts/download_data.py`](scripts/download_data.py) | Box snapshot | `data/raw/*.csv` (SHA-256 checked) |
-| 2. Assess quality | [`scripts/assess_raw_quality.py`](scripts/assess_raw_quality.py) | `data/raw/` | Printed quality report (read-only) |
+| 2. Assess quality | [`scripts/assess_raw_quality.py`](scripts/assess_raw_quality.py) | `data/raw/` | Quality report, printed and saved as [`results/raw_quality_assessment.txt`](results/raw_quality_assessment.txt) (read-only for the data) |
 | 3. Clean | [`scripts/clean_data.py`](scripts/clean_data.py) | `data/raw/` | `data/clean/` + `cleaning_summary.json` |
 | 4. Integrate | [`scripts/integrate_data.py`](scripts/integrate_data.py) | `data/clean/` | `data/integrated/` + `integration_summary.json` |
 | 5. Analyze | every `scripts/analyze_q*.py`, in name order (now [`analyze_q0_quality.py`](scripts/analyze_q0_quality.py), [`analyze_q1.py`](scripts/analyze_q1.py), [`analyze_q2.py`](scripts/analyze_q2.py), [`analyze_q3.py`](scripts/analyze_q3.py), and [`analyze_q4.py`](scripts/analyze_q4.py)) | `data/integrated/` | `results/q*_*.csv`, `results/q*_*.png`, `results/results_sha256.txt` |

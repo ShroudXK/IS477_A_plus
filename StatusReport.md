@@ -1,6 +1,6 @@
 # Status Report
 
-This interim report for *Chicago Traffic Safety: Weather, Crash Frequency, and Injury Patterns* is current as of November 19, 2026. Acquisition, quality assessment, cleaning, and integration are complete; later quality assessment, analysis, documentation, and the final report remain.
+This interim report for *Chicago Traffic Safety: Weather, Crash Frequency, and Injury Patterns* is current as of November 19, 2026. Acquisition, quality assessment, cleaning, and integration are complete; later quality assessment, analysis, documentation, and the final report remained at that time. **Update, December 9, 2026:** all tasks are now complete, so the task list and timeline below show their final status. The rest of this report is unchanged.
 
 ## Task Progress
 
@@ -16,15 +16,15 @@ This interim report for *Chicago Traffic Safety: Weather, Crash Frequency, and I
 
 6. **Integrate datasets** (completed November 19 by Eric Xu). [`scripts/integrate_data.py`](scripts/integrate_data.py) joins people to crashes on `crash_record_id` and weather on the Crashes calendar date, writing `person_level.csv` (491,892 rows), `crash_level.csv` (222,810), `daily.csv` (731), and [`data/integrated/cross_table_review.csv`](data/integrated/cross_table_review.csv) (340 crashes). People-to-crash and crash-to-weather matches are 100%; 99.77% of crashes (222,301 / 222,810) have at least one person. [`scripts/run_all.py`](scripts/run_all.py) runs download, quality assessment, cleaning, and integration in order. A fresh clone finished in about 31 seconds with all 24 checks passing. See [`data/integrated/integration_summary.json`](data/integrated/integration_summary.json) and [`WorkLog.md`](WorkLog.md) (Data Integration).
 
-7. **Assess integrated data quality** (not started; due November 21). Yifei Zhang will assess the four quality dimensions on the integrated tables, including match rates and the 340 flagged records.
+7. **Assess integrated data quality** (completed December 7; due November 21). Yifei Zhang assessed the four quality dimensions on the integrated tables, including match rates and the 340 flagged records, with [`scripts/analyze_q0_quality.py`](scripts/analyze_q0_quality.py). The results are in [`results/q0_quality_checks.csv`](results/q0_quality_checks.csv).
 
-8. **Analyze and visualize** (not started; due November 25). Proposed role-aligned leads, to be confirmed by the team: Q1, Eric Xu, daily crashes vs. precipitation (`daily.csv`); Q2, Jacob Lee, injuries by roadway user type, using cleaned person categories; Q3, Yifei Zhang, injuries by age group, tied to the age quality checks; Q4, Jiacheng Lin, user-type injuries by precipitation, tying findings into the final report. Q2–Q4 use `person_level.csv`.
+8. **Analyze and visualize** (completed December 7–8; due November 25). The leads were: Q1, Eric Xu, daily crashes vs. precipitation (`daily.csv`); Q2, Jacob Lee, injuries by roadway user type, using cleaned person categories; Q3, Yifei Zhang, injuries by age group, tied to the age quality checks; Q4, Jiacheng Lin, user-type injuries by precipitation. Q2–Q4 use `person_level.csv`. The scripts are `scripts/analyze_q1.py` to `scripts/analyze_q4.py`, and the tables and figures are in [`results/`](results/).
 
-9. **Document and reproduce the workflow** (in progress; due November 26). The automated workflow, pinned [`requirements.txt`](requirements.txt), and README reproduction steps are done. The data dictionary and machine-readable metadata are still needed (Jiacheng Lin and Eric Xu).
+9. **Document and reproduce the workflow** (completed December 7–8; due November 26). The automated workflow, pinned [`requirements.txt`](requirements.txt), README reproduction steps, [`data_dictionary.md`](data_dictionary.md), and [`metadata.json`](metadata.json) are done. A GitHub Actions workflow reruns everything on Linux, Windows, and macOS.
 
-10. **Review ethics and limitations** (not started; due November 27). The team will review privacy, bias, coverage gaps, and interpretation limits, including single-station weather and the 509 crashes with no People records.
+10. **Review ethics and limitations** (completed December 7–9; due November 27). The team reviewed privacy, bias, coverage gaps, and interpretation limits, including single-station weather and the 509 crashes with no People records. The results are in the README and in [`DATA_LICENSE.md`](DATA_LICENSE.md).
 
-11. **Complete the final report and submission** (in planning; due November 27). Jiacheng Lin has reviewed the quality and cleaning write-ups. The report will explain why crashes without People records still count in daily totals and why missing injury values should not be treated as “no injury,” and will include findings for all four questions once the tables and figures are finalized.
+11. **Complete the final report and submission** (completed December 8–9; due November 27). Jiacheng Lin compiled the final report in [`README.md`](README.md). It explains why crashes without People records still count in daily totals and why missing injury values are not treated as “no injury,” and it includes findings for all four questions.
 
 ## Updated Timeline
 
@@ -36,13 +36,13 @@ This interim report for *Chicago Traffic Safety: Weather, Crash Frequency, and I
 | Nov. 13 | Nov. 18 | Assess source data quality | Yifei Zhang | Completed |
 | Nov. 13 | Nov. 18–19 | Clean datasets | Jacob Lee; Eric Xu | Completed |
 | Nov. 13 | Nov. 19 | Integrate datasets | Eric Xu | Completed |
-| Nov. 13 | Nov. 21 | Assess integrated data quality | Yifei Zhang | Not started |
-| Nov. 20 | Nov. 25 | Analyze and visualize | All members | Not started |
-| Nov. 20 | Nov. 26 | Document and reproduce workflow | Jiacheng Lin; Eric Xu | In progress |
-| Nov. 27 | Nov. 27 | Review ethics and limitations | All members | Not started |
-| Nov. 27 | Nov. 27 | Complete the final report and submission | Jiacheng Lin; all members | In planning |
+| Nov. 13 | Dec. 7 | Assess integrated data quality | Yifei Zhang | Completed |
+| Nov. 20 | Dec. 7–8 | Analyze and visualize | All members | Completed |
+| Nov. 20 | Dec. 7–8 | Document and reproduce workflow | Jiacheng Lin; Eric Xu | Completed |
+| Nov. 27 | Dec. 7–9 | Review ethics and limitations | All members | Completed |
+| Nov. 27 | Dec. 8–9 | Complete the final report and submission | Jiacheng Lin; all members | Completed |
 
-Completed dates are actual. Remaining targets stay on or before November 27, our original final-report date (Canvas deadlines are not in the course instructions).
+Completed dates are actual. The first column keeps the original targets.
 
 ## Changes to the Project Plan
 

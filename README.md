@@ -169,6 +169,22 @@ The workflow is a chain of separate, single-purpose scripts, run in this order b
 
 Steps 3 and 4 check their own results (row counts, join match rates, and the cross-table counts from the quality assessment) and stop with an error if anything is different. The technical details are in [`WorkLog.md`](WorkLog.md) (Data Quality Assessment, Data Cleaning, Data Cleaning (continued), and Data Integration); [`StatusReport.md`](StatusReport.md) holds the concise Milestone 3 status report.
 
+### Data lifecycle
+
+We relate the project to the USGS Science Data Lifecycle (Plan, Acquire, Process, Analyze, Preserve, Publish/Share, with Describe, Manage Quality, and Backup and Secure as cross-cutting activities):
+
+| USGS stage | What we did |
+| --- | --- |
+| Plan | [`ProjectPlan.md`](ProjectPlan.md): questions, roles, datasets, timeline, and constraints |
+| Acquire | [`scripts/download_data.py`](scripts/download_data.py) downloads the frozen snapshot and checks SHA-256. The download queries are in [`acquisition_log.json`](data/raw/acquisition_log.json) |
+| Process | [`scripts/clean_data.py`](scripts/clean_data.py) and [`scripts/integrate_data.py`](scripts/integrate_data.py) |
+| Analyze | [`scripts/analyze_q1.py`](scripts/analyze_q1.py) to [`scripts/analyze_q4.py`](scripts/analyze_q4.py), with tables and figures in [`results/`](results/) |
+| Preserve | The raw snapshot and the cleaned tables are kept in Box, with SHA-256 checksums and pinned package versions |
+| Publish/Share | Public GitHub repository, the `final-project` release, the MIT License, and [`DATA_LICENSE.md`](DATA_LICENSE.md) |
+| Describe (cross-cutting) | [`metadata.json`](metadata.json), [`data_dictionary.md`](data_dictionary.md), and [`REFERENCES.md`](REFERENCES.md) |
+| Manage Quality (cross-cutting) | Quality assessments before and after integration, and the checks inside the cleaning and integration scripts |
+| Backup and Secure (cross-cutting) | Git history on GitHub and the Box copies. The data are public, so no access control is needed |
+
 ## How to reproduce
 
 The workflow needs **Python 3.12 or newer** (tested with Python 3.13 on Linux, Windows, and macOS; `numpy==2.5.5` does not install on Python 3.11). Package versions are pinned in [`requirements.txt`](requirements.txt). No accounts, API keys, or manual downloads are needed.

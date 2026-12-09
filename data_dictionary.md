@@ -418,6 +418,38 @@ One row per statistic (`measure`), with `value` and, where it applies, a `p_valu
 
 `q3_injury_proportion_by_age_group.png` (bar chart of the injury proportion by age group with 95% Wilson intervals, the number of people with known injury status under each bar, and a dashed line for all people with a known age).
 
+### `q2_by_road_user.csv`
+
+One row per road user type (Drivers, Passengers, Pedestrians, Cyclists), produced by `scripts/analyze_q2.py`. `total` is the number of people of that type with a known injury status; `injured` and `not_injured` split that total; `injury_proportion` = `injured` / `total`; `injury_percentage` is the same value times 100; `ci_lower` and `ci_upper` are the 95% Wilson score interval for the proportion. Other road user types (NON-MOTOR VEHICLE, NON-CONTACT VEHICLE) are left out.
+
+### `q2_coverage.csv`
+
+One row per category showing how the Q2 sample was built: `category` and `count` (people). Categories: All people (491,892), Other road user types, People in four road user types, Unknown injury status in four types, and People included in analysis (people in the four types with a known injury status).
+
+### `q2_tests.csv`
+
+One row with the chi-square test of road user type by injured status: `test`, `chi_square`, `degrees_of_freedom`, `p_value` (0.0 means smaller than the smallest number the file can store), `cramers_v`, and `sample_size`.
+
+### Figures (Q2)
+
+`q2_injury_proportion_by_road_user.png` (bar chart of the injury proportion by road user type with 95% Wilson intervals and a dashed line for the overall proportion across the four types).
+
+### `q4_by_road_user_and_weather.csv`
+
+One row per scenario and road user type, produced by `scripts/analyze_q4.py`. `scenario` is `trace_counted_as_dry` (primary: the 79 trace-only days count as dry) or `trace_excluded` (sensitivity: trace-only days are left out). Columns: people with known injury status and injured people on dry days (`dry_known`, `dry_injured`) and wet days (`wet_known`, `wet_injured`); injury percentages (`dry_pct`, `wet_pct`); the wet-minus-dry difference in percentage points (`wet_minus_dry_pp`) with its 95% confidence interval (`ci_low_pp`, `ci_high_pp`); the p-value for that difference (`p_value`); and the Holm-adjusted p-value across the four road user types (`p_holm`). Standard errors use a cluster sandwich estimator that groups people by crash day.
+
+### `q4_coverage.csv`
+
+One row per category showing how the Q4 samples were built: `category` and `people`. Categories: All people, Other road user types, Unknown injury in four types, Included in primary analysis, and Included in trace exclusion analysis.
+
+### `q4_tests.csv`
+
+One row per scenario and joint test. `null_hypothesis` is either "All four wet-dry differences are zero" or "Wet-dry differences are equal across types". Columns: `f_statistic`, `df_num`, `df_denom` (days - 1), `p_value`, `known_injury_people`, and `crash_days` (number of days in the scenario).
+
+### Figures (Q4)
+
+`q4_injury_proportions_wet_dry.png` (left: injury percentage on dry and wet days for each road user type; right: wet-minus-dry difference in percentage points with 95% confidence intervals).
+
 ## Sources for column meanings
 
 - Chicago Data Portal column metadata: https://data.cityofchicago.org/api/views/85ca-t3if/columns.json and https://data.cityofchicago.org/api/views/u6pd-qa9d/columns.json (read 7 December 2026).

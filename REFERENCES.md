@@ -1,6 +1,6 @@
 # References
 
-Draft section for the project README. Access dates for the three source datasets are 16 November 2026, the date of our frozen snapshot.
+Access dates for the three source datasets are 16 November 2026, the date of our frozen snapshot.
 
 ## Datasets
 

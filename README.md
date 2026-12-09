@@ -95,9 +95,9 @@ The workflow is a chain of separate, single-purpose scripts, run in this order b
 | 2. Assess quality | [`scripts/Data quality Assessment.py`](scripts/Data%20quality%20Assessment.py) | `data/raw/` | Printed quality report (read-only) |
 | 3. Clean | [`scripts/clean_data.py`](scripts/clean_data.py) | `data/raw/` | `data/clean/` + `cleaning_summary.json` |
 | 4. Integrate | [`scripts/integrate_data.py`](scripts/integrate_data.py) | `data/clean/` | `data/integrated/` + `integration_summary.json` |
-| 5. Analyze | every `scripts/analyze_q*.py`, in name order (now [`analyze_q0_quality.py`](scripts/analyze_q0_quality.py), [`analyze_q1.py`](scripts/analyze_q1.py), and [`analyze_q3.py`](scripts/analyze_q3.py)) | `data/integrated/` | `results/q*_*.csv`, `results/q*_*.png`, `results/results_sha256.txt` |
+| 5. Analyze | every `scripts/analyze_q*.py`, in name order (now [`analyze_q0_quality.py`](scripts/analyze_q0_quality.py), [`analyze_q1.py`](scripts/analyze_q1.py), [`analyze_q2.py`](scripts/analyze_q2.py), [`analyze_q3.py`](scripts/analyze_q3.py), and [`analyze_q4.py`](scripts/analyze_q4.py)) | `data/integrated/` | `results/q*_*.csv`, `results/q*_*.png`, `results/results_sha256.txt` |
 
-Steps 3 and 4 check their own results (row counts, join match rates, and the cross-table counts from the quality assessment) and stop with an error if anything is different. The technical details are in [`WorkLog.md`](WorkLog.md) (Data Quality Assessment, Data Cleaning, Data Cleaning (continued), and Data Integration); [`StatusReport.md`](StatusReport.md) holds the concise Milestone 3 interim status report.
+Steps 3 and 4 check their own results (row counts, join match rates, and the cross-table counts from the quality assessment) and stop with an error if anything is different. The technical details are in [`WorkLog.md`](WorkLog.md) (Data Quality Assessment, Data Cleaning, Data Cleaning (continued), and Data Integration); [`StatusReport.md`](StatusReport.md) holds the concise Milestone 3 status report.
 
 ## How to reproduce
 
@@ -154,7 +154,9 @@ scripts/
   integrate_data.py             Step 4: integration and cross-table checks
   analyze_q0_quality.py         Step 5: post-integration quality assessment
   analyze_q1.py                 Step 5: Q1 analysis (daily crashes, wet vs dry days)
+  analyze_q2.py                 Step 5: Q2 analysis (injured people by road user type)
   analyze_q3.py                 Step 5: Q3 analysis (injured people by age group)
+  analyze_q4.py                 Step 5: Q4 analysis (road user injuries, wet vs dry days)
 results/               Analysis tables (CSV), figures (PNG), and results_sha256.txt
 .github/workflows/     reproduce.yml: full rerun on Linux, Windows, and macOS
 data/raw/              Checksums and download log; raw CSVs are downloaded here (not committed)

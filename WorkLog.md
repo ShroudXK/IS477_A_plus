@@ -310,14 +310,14 @@ All flagged crashes, 340 in total, are saved to `data/integrated/cross_table_rev
 
 The integration step is made of joins, group-by counts and checks across two large tables (222,810 and 491,892 rows). pandas does this in one script that runs in about 10 seconds with no manual steps. OpenRefine is designed for interactive cleaning of one table at a time. Using it here would add a manual import and export step, which would break our one-command workflow, so we did not use it.
 
-## What is not done yet
+## Status of the remaining course items (updated 8 December 2026)
 
-The joins themselves are finished and can be reproduced with `python scripts/run_all.py`. The following course items are still outstanding:
+The joins themselves are finished and can be reproduced with `python scripts/run_all.py`. The items that were outstanding when this log was written are now done:
 
-- **Post-integration four-dimension quality assessment.** Yifei's assessment covers the raw files (accuracy, completeness, timeliness, and consistency). The integration script checks row counts, join match rates, and the cross-table flag counts, but we have not yet written a four-dimension quality assessment of the integrated tables.
-- **Analysis.** There is no analysis script yet, and we have not answered the four research questions. Step 5 in the README is still marked "to be added."
-- **Metadata / data dictionary.** New columns are listed in this report, but the project does not yet have a standalone data dictionary for the cleaned or integrated tables (variable names, types, units, and missing-value codes).
-- **Final data report.** This is in progress in the section below, led by Jiacheng Lin, and will be completed after the tables and figures are finalized.
+- **Post-integration four-dimension quality assessment.** Done. Yifei's assessment covers the raw files (accuracy, completeness, timeliness, and consistency), and `scripts/analyze_q0_quality.py` now checks the integrated tables under the same four headings.
+- **Analysis.** Done. `scripts/analyze_q1.py` to `scripts/analyze_q4.py` answer the four research questions, and step 5 in the README runs them from `scripts/run_all.py`.
+- **Metadata / data dictionary.** Done. `data_dictionary.md` documents the cleaned and integrated tables and the analysis results, and `metadata.json` holds the machine-readable metadata.
+- **Final data report.** Done. Jiacheng Lin brought the team's methods and findings together in the README, which is the final report.
 
 ## Future work and improvements
 

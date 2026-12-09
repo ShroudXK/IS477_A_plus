@@ -5,9 +5,9 @@
   "description": "A reproducible 2023-2024 snapshot that joins City of Chicago Traffic Crashes (Crashes and People) with daily NOAA GHCN-Daily weather observations from station USW00094846 (Chicago O'Hare International Airport). The integrated tables support analysis of how precipitation and other weather conditions relate to crash frequency and injury patterns in Chicago. Raw files were downloaded on 16 November 2026 (UTC) and are used as a frozen input. Cleaned and integrated CSV files can be regenerated with the project scripts or downloaded from the University of Illinois Box folder.",
   "url": "https://github.com/ShroudXK/IS477_A_plus",
   "identifier": "https://github.com/ShroudXK/IS477_A_plus",
-  "version": "interim-2026-11-19",
+  "version": "final-2026-12-08",
   "dateCreated": "2026-11-16",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-08",
   "temporalCoverage": "2023-01-01/2024-12-31",
   "spatialCoverage": [
     {
@@ -128,10 +128,10 @@
     },
     {
       "@type": "DataDownload",
-      "name": "Post-integration quality assessment and Q3 analysis results (tables and figures)",
+      "name": "Post-integration quality assessment and Q2, Q3, Q4 analysis results (tables and figures)",
       "contentUrl": "https://github.com/ShroudXK/IS477_A_plus/tree/main/results",
       "encodingFormat": "text/csv",
-      "description": "Quality checks by dimension (q0_quality_checks.csv, q0_quality_completeness.csv) produced by scripts/analyze_q0_quality.py, and Q3 tables (q3_by_age_group.csv, q3_age_coverage.csv, q3_by_age_and_person_type.csv, q3_tests.csv) and figure produced by scripts/analyze_q3.py. SHA-256 values are in results/results_sha256.txt."
+      "description": "Quality checks by dimension (q0_quality_checks.csv, q0_quality_completeness.csv) produced by scripts/analyze_q0_quality.py; Q2 tables (q2_by_road_user.csv, q2_coverage.csv, q2_tests.csv) and figure produced by scripts/analyze_q2.py; Q3 tables (q3_by_age_group.csv, q3_age_coverage.csv, q3_by_age_and_person_type.csv, q3_tests.csv) and figure produced by scripts/analyze_q3.py; Q4 tables (q4_by_road_user_and_weather.csv, q4_coverage.csv, q4_tests.csv) and figure produced by scripts/analyze_q4.py. SHA-256 values are in results/results_sha256.txt."
     }
   ],
   "variableMeasured": [

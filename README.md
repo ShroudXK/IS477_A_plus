@@ -118,6 +118,43 @@ We cleaned the data with [`scripts/clean_data.py`](scripts/clean_data.py), writt
 
 Row counts did not change for crashes (222,810) or people (491,892). We did not remove outliers. For example, 503 drivers recorded as age 1-15 and 23 people over age 100 are kept as recorded because we cannot tell the correct value, and the post-integration checks A2 and A3 report them. Problems that only show up when the files are compared (crashes with no people, different timestamps, and injury totals that disagree) are handled during integration with flags. The step-by-step reasoning for each fix is in [`WorkLog.md`](WorkLog.md) (Data Cleaning and Data Cleaning (continued)), and every new column is described in [`data_dictionary.md`](data_dictionary.md).
 
+## Data integration
+
+[`scripts/integrate_data.py`](scripts/integrate_data.py) joins the three cleaned tables with pandas. It keeps every crash and every person, and it stops with an error if a join or a count is not what we expect. Each join is checked with `validate=` so that no join can repeat rows by mistake.
+
+```mermaid
+erDiagram
+    CRASHES ||--o{ PEOPLE : "crash_record_id"
+    WEATHER ||--o{ CRASHES : "date = crash_day"
+    CRASHES {
+        string crash_record_id PK
+        datetime crash_date
+        date crash_day
+    }
+    PEOPLE {
+        string person_id PK
+        string crash_record_id FK
+    }
+    WEATHER {
+        date date PK
+        float prcp_mm
+        int wet_day
+    }
+```
+
+1. **People to Crashes** on `crash_record_id`. Several people can be in one crash, so this is a many-to-one join.
+2. **Crashes to Weather** on `crash_day` = `date`. There is one O'Hare row per day, so this is also many-to-one. People get their weather through the official crash date in the Crashes file, not through their own timestamp.
+3. **Daily table.** Crashes are counted per day and joined onto the 731-day weather calendar, so every day appears.
+
+| Output in `data/integrated/` | Rows | Unit and use |
+| --- | ---: | --- |
+| `person_level.csv` | 491,892 | One row per person, with weather. Used for Q2, Q3, and Q4 |
+| `crash_level.csv` | 222,810 | One row per crash, with a people summary, flags, and weather |
+| `daily.csv` | 731 | One row per day, with crash counts and weather. Used for Q1 |
+| [`cross_table_review.csv`](data/integrated/cross_table_review.csv) | 340 | Crashes where the files disagree, with both values side by side |
+
+The match rates are in [`integration_summary.json`](data/integrated/integration_summary.json): 491,892 of 491,892 people match a crash, 222,810 of 222,810 crashes match a weather day, and 222,301 crashes (99.77%) have at least one person. The 509 crashes without people stay in the crash and daily counts, and their injury counts stay blank, not 0. Where the files disagree, both values are kept and flagged: 25 crashes with different timestamps, 240 where `injuries_total` differs from the injured people, 3 where the most severe injury differs, and 76 with people whose injury is unknown. The details are in [`WorkLog.md`](WorkLog.md) (Data Integration). We used pandas, not OpenRefine, because the integration is one scripted step with no manual import or export.
+
 ## Workflow
 
 The workflow is a chain of separate, single-purpose scripts, run in this order by [`scripts/run_all.py`](scripts/run_all.py):

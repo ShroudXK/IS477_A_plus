@@ -1,4 +1,6 @@
-## Status Report
+# Work Log
+
+This log holds the detailed technical notes for each step of the project. The course status report is in [`StatusReport.md`](StatusReport.md).
 
 ### Dataset Quality Assessment
 

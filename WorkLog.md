@@ -14,7 +14,7 @@ The three files are:
 - People: `data/raw/people_2023_2024.csv` (491,892 rows, 29 columns)
 - Weather: `data/raw/noaa_usw00094846.csv` (29,249 raw rows; 731 of those days fall in 2023–2024)
 
-A short script, [`Data quality Assessment.py`](scripts/Data%20quality%20Assessment.py), can be run to recompute these counts.
+A short script, [`assess_raw_quality.py`](scripts/assess_raw_quality.py), can be run to recompute these counts.
 
 Every crash and every person has an ID, there are no duplicate records, and every crash date falls inside 2023–2024. Every person can be linked to a crash, and every crash day has a weather observation at O'Hare. The main problems are incomplete fields, a few impossible or unlikely values (especially ages and some map coordinates), disagreements between the files, and 509 crashes with no people listed. Blanks in special-case fields should not automatically be read as "no."
 

@@ -1,0 +1,120 @@
+=== Crashes ===
+Rows: 222,810  Columns: 49
+Unique crash_record_id: 222,810
+Missing IDs: 0
+Exact duplicate rows: 0
+crash_date range: 2023-01-01 00:00:00 to 2024-12-31 23:47:00
+Dates outside 2023-2024: 0
+Police notified more than 1 day later: 21,493
+Police notified more than 30 days later: 372
+Police notification in 2025 or later: 139
+Missing latitude/longitude: 2,222
+Coordinates at 0,0: 17
+Missing injury totals: 509
+Missing most severe injury: 512
+weather_condition = UNKNOWN: 18,375 (8.25%)
+lighting_condition = UNKNOWN: 14,973 (6.72%)
+roadway_surface_cond = UNKNOWN: 29,176 (13.09%)
+
+Crashes fields with missing values
+Field                                   Missing      Share
+crash_date_est_i                        207,742     93.24%
+lane_cnt                                222,785     99.99%
+report_type                               9,719      4.36%
+intersection_related_i                  171,108     76.80%
+private_property_i                      213,620     95.88%
+hit_and_run_i                           150,434     67.52%
+photos_taken_i                          218,854     98.22%
+statements_taken_i                      216,142     97.01%
+dooring_i                               222,068     99.67%
+work_zone_i                             221,781     99.54%
+work_zone_type                          222,069     99.67%
+workers_present_i                       222,552     99.88%
+most_severe_injury                          512      0.23%
+injuries_total                              509      0.23%
+injuries_fatal                              509      0.23%
+injuries_incapacitating                     509      0.23%
+injuries_non_incapacitating                 509      0.23%
+injuries_reported_not_evident               509      0.23%
+injuries_no_indication                      509      0.23%
+injuries_unknown                            509      0.23%
+idot_control_no                           1,192      0.53%
+latitude                                  2,222      1.00%
+longitude                                 2,222      1.00%
+location                                  2,222      1.00%
+
+=== People ===
+Rows: 491,892  Columns: 29
+Unique person_id: 491,892
+Exact duplicate rows: 0
+Missing age: 143,698 (29.21%)
+Age below 0: 1  (values: [-59])
+Age above 110: 0
+Age exactly 110: 1
+Age 0 by person type:
+person_type
+DRIVER               1896
+PASSENGER            1109
+PEDESTRIAN             41
+BICYCLE                25
+NON-MOTOR VEHICLE       3
+Missing injury_classification: 101
+injury_classification counts:
+injury_classification
+NO INDICATION OF INJURY     442266
+NONINCAPACITATING INJURY     27221
+REPORTED, NOT EVIDENT        17815
+INCAPACITATING INJURY         4214
+FATAL                          275
+<NA>                           101
+
+People fields with missing values
+Field                                   Missing      Share
+vehicle_id                               11,315      2.30%
+seat_no                                 392,788     79.85%
+city                                    137,933     28.04%
+state                                   130,312     26.49%
+zipcode                                 159,181     32.36%
+sex                                      10,208      2.08%
+age                                     143,698     29.21%
+drivers_license_state                   207,651     42.21%
+drivers_license_class                   269,070     54.70%
+safety_equipment                          1,295      0.26%
+airbag_deployed                          10,944      2.22%
+ejection                                  6,779      1.38%
+injury_classification                       101      0.02%
+hospital                                426,859     86.78%
+ems_agency                              451,837     91.86%
+ems_run_no                              484,948     98.59%
+driver_action                            99,956     20.32%
+driver_vision                           100,146     20.36%
+physical_condition                       99,704     20.27%
+pedpedal_action                         480,831     97.75%
+pedpedal_visibility                     480,845     97.75%
+pedpedal_location                       480,827     97.75%
+bac_result                              100,035     20.34%
+bac_result_value                        491,498     99.92%
+cell_phone_use                          491,890    100.00%
+
+=== NOAA (station USW00094846, O'Hare) ===
+Raw rows: 29,249  Date range: 1946-10-09 to 2026-11-10
+Rows in 2023-2024: 731  (before: 27,839; after: 679)
+Study days covered: 731 / 731  Missing days: 0
+Duplicate station-date rows: 0
+PRCP in study window: missing 0, min 0, max 851
+TMAX in study window: missing 0, min -166, max 378
+TMIN in study window: missing 0, min -232, max 261
+SNOW in study window: missing 0, min 0, max 119
+SNWD in study window: missing 0, min 0, max 130
+Days with PRCP > 0: 260
+Days with PRCP = 0: 471  (of these, trace flag: 79)
+
+=== Links between datasets ===
+People that match a crash: 491,892 / 491,892 (100.00%)
+Crashes with at least one person: 222,301 / 222,810 (99.77%)
+Crashes with no People rows: 509
+Same crash, different timestamps: 49 people in 25 crashes
+Of those, different calendar days: 29
+Crashes whose date exists in NOAA: 222,810 / 222,810
+Injury totals that agree with the People file: 222,061 / 222,301 (disagreements: 240)
+Most severe injury that agrees with the People file: 222,295 / 222,298 (disagreements: 3)

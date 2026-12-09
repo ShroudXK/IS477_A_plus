@@ -5,7 +5,7 @@ This is the public repository for our IS 477 group project.
 
 - **Eric Xu:** Continued data cleaning, integrated the datasets, built the [workflow runner](scripts/run_all.py), and led [Q1](scripts/analyze_q1.py).
 - **Jacob Lee:** Led the initial [data cleaning](scripts/clean_data.py) and the [Q2 analysis](scripts/analyze_q2.py) of injuries by road user type.
-- **Yifei Zhang:** Led the [raw data quality assessment](scripts/Data%20quality%20Assessment.py), checked the [integrated data](scripts/analyze_q0_quality.py), and led the [Q3 analysis](scripts/analyze_q3.py) of injuries by age group.
+- **Yifei Zhang:** Led the [raw data quality assessment](scripts/assess_raw_quality.py), checked the [integrated data](scripts/analyze_q0_quality.py), and led the [Q3 analysis](scripts/analyze_q3.py) of injuries by age group.
 - **Jiacheng Lin:** Led Q4, comparing injury proportions by road user type on wet and dry days, and brought the team's methods and findings together in the final report.
 
 ## Summary
@@ -93,7 +93,7 @@ The workflow is a chain of separate, single-purpose scripts, run in this order b
 | Step | Script | Input | Output |
 | --- | --- | --- | --- |
 | 1. Acquire and verify | [`scripts/download_data.py`](scripts/download_data.py) | Box snapshot | `data/raw/*.csv` (SHA-256 checked) |
-| 2. Assess quality | [`scripts/Data quality Assessment.py`](scripts/Data%20quality%20Assessment.py) | `data/raw/` | Printed quality report (read-only) |
+| 2. Assess quality | [`scripts/assess_raw_quality.py`](scripts/assess_raw_quality.py) | `data/raw/` | Printed quality report (read-only) |
 | 3. Clean | [`scripts/clean_data.py`](scripts/clean_data.py) | `data/raw/` | `data/clean/` + `cleaning_summary.json` |
 | 4. Integrate | [`scripts/integrate_data.py`](scripts/integrate_data.py) | `data/clean/` | `data/integrated/` + `integration_summary.json` |
 | 5. Analyze | every `scripts/analyze_q*.py`, in name order (now [`analyze_q0_quality.py`](scripts/analyze_q0_quality.py), [`analyze_q1.py`](scripts/analyze_q1.py), [`analyze_q2.py`](scripts/analyze_q2.py), [`analyze_q3.py`](scripts/analyze_q3.py), and [`analyze_q4.py`](scripts/analyze_q4.py)) | `data/integrated/` | `results/q*_*.csv`, `results/q*_*.png`, `results/results_sha256.txt` |
@@ -150,7 +150,7 @@ requirements.txt       Pinned Python packages
 scripts/
   run_all.py                    Runs the whole workflow in order
   download_data.py              Step 1: download raw data from Box and check SHA-256
-  Data quality Assessment.py    Step 2: quality assessment of the raw data
+  assess_raw_quality.py         Step 2: quality assessment of the raw data
   clean_data.py                 Step 3: cleaning
   integrate_data.py             Step 4: integration and cross-table checks
   analyze_q0_quality.py         Step 5: post-integration quality assessment

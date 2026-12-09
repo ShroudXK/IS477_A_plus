@@ -3,7 +3,7 @@
 This assessment runs after integration and looks at the three integrated tables
 (person_level.csv, crash_level.csv, daily.csv) under four headings:
 Accuracy, Completeness, Timeliness, Consistency. The earlier assessment in
-scripts/Data quality Assessment.py covered the raw files; this one checks what
+scripts/assess_raw_quality.py covered the raw files; this one checks what
 the cleaning and integration steps produced.
 
 Inputs:  data/integrated/person_level.csv, crash_level.csv, daily.csv,

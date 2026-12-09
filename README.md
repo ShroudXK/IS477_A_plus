@@ -99,6 +99,25 @@ I checked the quality of the integrated tables (`person_level.csv`, `crash_level
 
 Overall, the integrated tables are suitable for the four research questions if age missingness and unknown injuries are handled explicitly, as in Q3.
 
+## Data cleaning
+
+We cleaned the data with [`scripts/clean_data.py`](scripts/clean_data.py), written by Jacob Lee and extended by Eric Xu, and we followed the issues found in the raw quality assessment above. The rule was to fix clear errors, keep every record, and never fill in missing values with a guess. The script writes `data/clean/crashes_clean.csv`, `people_clean.csv`, and `weather_clean.csv`, and a [`cleaning_summary.json`](data/clean/cleaning_summary.json) with every count and the SHA-256 of each file. Each cleaning step below addresses one issue from the assessment.
+
+| Issue found in the quality assessment | Cleaning operation | Result |
+| --- | --- | --- |
+| 17 crashes have coordinates of 0,0 (not a place in Chicago) | Set `latitude`, `longitude`, and `location` to missing and add the flag `invalid_coordinates`. The crash is kept | 2,239 crashes without coordinates, flagged with `missing_coordinates` |
+| 509 crashes have a blank `injuries_total` and 512 a blank `most_severe_injury` | Keep them blank and add the flags `injury_total_missing` and `severity_missing`. Nothing is replaced with 0 | Missing injury information is never counted as "no injury" |
+| One age of -59 and 1,965 non-passengers with age 0 | Set `age` to missing, keep the original in `age_original`, and add the flag `invalid_age` | 1,966 ages corrected. The 1,109 passengers aged 0 are kept because they can be infants |
+| 29% of ages are missing | No imputation. Add `age_group` (0-17, 18-24, 25-34, 35-44, 45-54, 55-64, 65+, and Unknown) | 145,664 people are in the Unknown group |
+| `injury_classification` is text and 101 values are blank | Strip spaces, use upper case, and add `injured` (1 for any injury, 0 for no indication of injury, blank for unknown) | 101 people have an unknown injury and are left out of injury proportions |
+| Crash dates are timestamps | Add `crash_day` and `person_crash_day` as YYYY-MM-DD | `crash_day` is the key that joins weather |
+| NOAA has 29,249 rows from 1946 to 2026 | Keep only station USW00094846 and the dates 2023-01-01 to 2024-12-31 | 731 weather days |
+| NOAA values have no units in the header | Divide precipitation and temperatures by 10 to get mm and degrees Celsius | `prcp_mm`, `tmax_c`, `tmin_c` |
+| 79 days have a trace of precipitation recorded as 0 | Add `prcp_trace` and define `wet_day` as `prcp_mm` > 0 | 260 wet days and 471 dry days, with the trace days counted as dry |
+| Text such as "NA" was read as missing, and IDs and ages were saved as decimals (found when we compared the cleaned file with the assessment) | Read only empty cells as missing, read IDs as text, and store ages as whole numbers | Missing counts match the assessment, and `age` shows 54, not 54.0 |
+
+Row counts did not change for crashes (222,810) or people (491,892). We did not remove outliers. For example, 503 drivers recorded as age 1-15 and 23 people over age 100 are kept as recorded because we cannot tell the correct value, and the post-integration checks A2 and A3 report them. Problems that only show up when the files are compared (crashes with no people, different timestamps, and injury totals that disagree) are handled during integration with flags. The step-by-step reasoning for each fix is in [`WorkLog.md`](WorkLog.md) (Data Cleaning and Data Cleaning (continued)), and every new column is described in [`data_dictionary.md`](data_dictionary.md).
+
 ## Workflow
 
 The workflow is a chain of separate, single-purpose scripts, run in this order by [`scripts/run_all.py`](scripts/run_all.py):

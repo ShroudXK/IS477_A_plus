@@ -77,6 +77,19 @@ A day is **wet** (`wet_day` = 1) only when the measured precipitation at O'Hare,
 
 ## Data quality (Yifei Zhang)
 
+### Before integration (raw files)
+
+I first assessed the three raw files with [`scripts/assess_raw_quality.py`](scripts/assess_raw_quality.py). It prints a report, which is saved as [`results/raw_quality_assessment.txt`](results/raw_quality_assessment.txt). The details and the decision for each issue are in [`WorkLog.md`](WorkLog.md) (Dataset Quality Assessment).
+
+- **Accuracy.** One person has an age of -59, and 1,965 people who are not passengers have age 0 (1,896 drivers, 41 pedestrians, 25 cyclists, and 3 non-motor users). 17 crashes have coordinates of 0,0, which is not a place in Chicago. The NOAA values are in plausible ranges, but the file does not state units, so precipitation and temperature had to be converted from tenths of a unit.
+- **Completeness.** Age is missing for 143,698 of 491,892 people (29.21%), and `injury_classification` is blank for 101 people. 509 crashes have no injury totals, and these are the same 509 crashes with no People rows. Latitude and longitude are missing for 2,222 crashes (1.00%). Several optional flags are mostly blank, for example `hit_and_run_i` (67.52%) and `lane_cnt` (99.99%). NOAA has no missing values for the study period.
+- **Timeliness.** Every crash date is between 2023-01-01 and 2024-12-31, and NOAA has all 731 days. The NOAA file also holds 28,518 rows outside the study period, which we filter out. Police were notified more than one day after the crash in 21,493 crashes, more than 30 days after in 372, and in 2025 or later in 139. We use the crash date, not the notification date.
+- **Consistency.** There are no duplicate IDs or duplicate rows. For 25 crashes, the People file gives a different timestamp than the Crashes file (29 people differ by calendar day). In 240 crashes, `injuries_total` does not match the number of injured people in the People file, and 3 crashes disagree on the most severe injury.
+
+Integration is feasible. Every person matches a crash on `crash_record_id` (491,892 of 491,892), every crash date has an O'Hare weather row (222,810 of 222,810), and 222,301 of 222,810 crashes (99.77%) have at least one person. The keys are complete and unique where they must be, so Crashes to People is a one-to-many join and Crashes to Weather is a many-to-one join. The problems above are not removed, they are handled by cleaning and by flags during integration.
+
+### After integration (integrated tables)
+
 I checked the quality of the integrated tables (`person_level.csv`, `crash_level.csv`, and `daily.csv`) with the same four headings I used for the raw files: accuracy, completeness, timeliness, and consistency. The checks are in [`scripts/analyze_q0_quality.py`](scripts/analyze_q0_quality.py). Every check, with its count, denominator, result, and how the issue was handled, is in [`q0_quality_checks.csv`](results/q0_quality_checks.csv) (check IDs A1-A7, C1-C6, T1-T6, S1-S21), and the missing-value count for every column of the three tables is in [`q0_quality_completeness.csv`](results/q0_quality_completeness.csv).
 
 - **Accuracy.** No cleaned age is outside 0-110, all non-blank `injury_classification` values are official categories, and `injuries_total` equals the sum of its four injury components in all 222,301 crashes that have it. A few small issues remain. 503 drivers (0.13% of drivers) are recorded as age 1-15, which is implausible; I kept them as recorded, and leaving them out changes the 0-17 injury proportion by less than 0.1 percentage point. 364 crashes (0.16%) have a posted speed limit of 0 mph; I kept them because no research question uses speed. 23 people have an age over 100 (maximum 110); they are kept and all fall in 65+.

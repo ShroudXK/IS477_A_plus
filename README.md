@@ -227,23 +227,9 @@ We found no clear evidence that injury proportions differed between wet and dry 
 | Pedestrians | 3,464 / 3,959 (87.50%) | 2,156 / 2,450 (88.00%) | +0.50 [−1.19, +2.19] |
 | Cyclists | 2,199 / 3,024 (72.72%) | 948 / 1,341 (70.69%) | −2.02 [−4.75, +0.70] |
 
-Both charts use the same 0–100% scale. Pedestrians had the highest injury proportion on both wet and dry days, followed by cyclists, passengers, and drivers.
+The left panel of the figure shows the injury proportion on dry and wet days for each road user type. The right panel shows the wet minus dry difference with its 95% confidence interval. Pedestrians had the highest injury proportion on both wet and dry days, followed by cyclists, passengers, and drivers.
 
-```mermaid
-xychart-beta
-    title "Injury proportions on dry days"
-    x-axis [Drivers, Passengers, Pedestrians, Cyclists]
-    y-axis "Injured (%)" 0 --> 100
-    bar [7.09, 14.11, 87.50, 72.72]
-```
-
-```mermaid
-xychart-beta
-    title "Injury proportions on wet days"
-    x-axis [Drivers, Passengers, Pedestrians, Cyclists]
-    y-axis "Injured (%)" 0 --> 100
-    bar [6.93, 13.52, 88.00, 70.69]
-```
+![Q4: Injury proportions on wet and dry days](results/q4_injury_proportions_wet_dry.png)
 
 We used the same four road user groups and injury definition as Q2. Of 491,892 people, 501 were outside those groups and 88 within those groups had unknown injury status, leaving 491,303 people. For each road user and weather group, we divided the number injured by the number with known injury status. Wet days had measurable precipitation at O'Hare. The 79 days with only trace precipitation counted as dry in the main analysis.
 

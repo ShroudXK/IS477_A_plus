@@ -294,11 +294,11 @@ We found no clear evidence that injury proportions differed between wet and dry 
 | Pedestrians | 3,464 / 3,959 (87.50%) | 2,156 / 2,450 (88.00%) | +0.50 [−1.19, +2.19] |
 | Cyclists | 2,199 / 3,024 (72.72%) | 948 / 1,341 (70.69%) | −2.02 [−4.75, +0.70] |
 
-The left panel of the figure shows the injury proportion on dry and wet days for each road user type. The right panel shows the wet minus dry difference with its 95% confidence interval. Pedestrians had the highest injury proportion on both wet and dry days, followed by cyclists, passengers, and drivers.
+The figure shows the injury proportions on dry and wet days (left) and the wet minus dry difference with its 95% confidence interval (right). The ranking of the four groups is the same on wet and dry days.
 
 ![Q4: Injury proportions on wet and dry days](results/q4_injury_proportions_wet_dry.png)
 
-We used the same four road user groups and injury definition as Q2 (491,303 people). Wet days had measurable precipitation at O'Hare, and the 79 trace-only days counted as dry. We grouped observations by crash date when estimating uncertainty, because crashes on the same day share conditions. The joint test for a wet versus dry difference gave p = 0.202, and the test of whether the difference varies by road user type gave p = 0.231. Excluding trace days did not change the conclusion. Cyclists had the largest gap, 2.02 percentage points lower on wet days, but also the widest confidence interval. Q1 found more reported crashes per day on wet days, while Q4 asks what share of people in those crashes were injured. The results do not tell us how precipitation affects injury risk per trip.
+We used the same four road user groups and injury definition as Q2 (491,303 people). Wet days had measurable precipitation at O'Hare, and the 79 trace-only days counted as dry. We grouped observations by crash date when estimating uncertainty. The joint test for a wet versus dry difference gave p = 0.202, and the test of whether the difference varies by road user type gave p = 0.231. Excluding trace days did not change the conclusion. Cyclists had the largest gap, 2.02 points lower on wet days, but also the widest confidence interval. More crashes happen on wet days (Q1), but the share of people injured in them did not clearly change (Q4).
 
 **Q4 files:** [Analysis script](scripts/analyze_q4.py) · [Results table](results/q4_by_road_user_and_weather.csv) · [Coverage](results/q4_coverage.csv) · [Tests](results/q4_tests.csv)
 

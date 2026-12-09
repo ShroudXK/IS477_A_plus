@@ -269,15 +269,7 @@ Tables: [`q1_summary.csv`](results/q1_summary.csv), [`q1_tests.csv`](results/q1_
 
 ### Q2: Injured people by road user type (Jacob Lee)
 
-I used `data/integrated/person_level.csv` (491,892 people) to examine the proportion of people injured among drivers, passengers, pedestrians, and cyclists. I used the `injured` column. I excluded 438 non-motor vehicle users and 63 non-contact vehicle users because they were not in one of the four road user groups. I also excluded 88 people with unknown injury status, leaving 491,303 people.
-
-The injury proportion was highest for pedestrians (87.7%, 95% CI 86.9–88.5%), then for cyclists (72.1%, 95% CI 70.7–73.4%), then for passengers (13.9%, 95% CI 13.7–14.1%) and finally for drivers (7.0%, 95% CI 7.0–7.1%). The overall injury proportion across the four road user groups was 10.0%.
-
-Pedestrians had an injury proportion approximately 12.5 times that of drivers, while cyclists had an injury proportion approximately 10.3 times that of drivers. Drivers had the lowest injury proportion but by far the highest number of injured (26,823). This again underlines the importance of looking at injury proportions rather than injury numbers when group sizes differ.
-
-The differences between road user types were statistically significant (chi-square = 66,823.75, df = 3, p < 0.001) with a moderate association between road user type and injury status (Cramer’s V = 0.369). However, people involved in the same crash are not statistically independent, so the statistical test and confidence intervals have to be interpreted with caution.
-
-These results describe injury proportions among people involved in reported crashes, not the overall risk of injury for each mode of transportation. Differences in travel exposure and unreported crashes are not accounted for. These are associations in observational data, not causal effects.
+I used `data/integrated/person_level.csv` (491,892 people) and the `injured` column. I excluded 501 non-motor and non-contact vehicle users, who are not in the four road user groups, and 88 people with unknown injury status, leaving 491,303 people. The injury proportion was highest for pedestrians (87.7%, 95% CI 86.9-88.5%), then cyclists (72.1%), passengers (13.9%), and drivers (7.0%). The overall proportion across the four groups was 10.0%. Pedestrians were injured about 12.5 times as often as drivers. Drivers still had the most injured people (26,823) because there are far more drivers, so counts and proportions answer different questions. The differences are statistically significant (chi-square = 66,823.75, df = 3, p < 0.001, Cramér's V = 0.369). People in the same crash are not independent, so the test and the intervals have to be read with caution. These are proportions among people in reported crashes, not injury risk per trip, and they are not causal effects.
 
 Tables: [`q2_by_road_user.csv`](results/q2_by_road_user.csv), [`q2_coverage.csv`](results/q2_coverage.csv), [`q2_tests.csv`](results/q2_tests.csv). Figure:
 

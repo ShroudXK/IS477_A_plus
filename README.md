@@ -124,26 +124,6 @@ Row counts did not change for crashes (222,810) or people (491,892). We did not 
 
 [`scripts/integrate_data.py`](scripts/integrate_data.py) joins the three cleaned tables with pandas. It keeps every crash and every person, and it stops with an error if a join or a count is not what we expect. Each join is checked with `validate=` so that no join can repeat rows by mistake.
 
-```mermaid
-erDiagram
-    CRASHES ||--o{ PEOPLE : "crash_record_id"
-    WEATHER ||--o{ CRASHES : "date = crash_day"
-    CRASHES {
-        string crash_record_id PK
-        datetime crash_date
-        date crash_day
-    }
-    PEOPLE {
-        string person_id PK
-        string crash_record_id FK
-    }
-    WEATHER {
-        date date PK
-        float prcp_mm
-        int wet_day
-    }
-```
-
 1. **People to Crashes** on `crash_record_id`. Several people can be in one crash, so this is a many-to-one join.
 2. **Crashes to Weather** on `crash_day` = `date`. There is one O'Hare row per day, so this is also many-to-one. People get their weather through the official crash date in the Crashes file, not through their own timestamp.
 3. **Daily table.** Crashes are counted per day and joined onto the 731-day weather calendar, so every day appears.

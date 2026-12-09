@@ -128,11 +128,11 @@ We retain three analysis tables: a crash-level table with one row per crash, a p
 | Nov. 13 | Nov. 18 | Assess source data quality | Before cleaning and integration, assess accuracy, completeness, timeliness, and consistency, and document the issues to address. | Yifei Zhang | Completed |
 | Nov. 13 | Nov. 18–19 | Clean datasets | Handle missing values, duplicates, invalid values, and inconsistent formats, and document cleaning decisions. Eric Xu completed follow-up fixes needed for integration. | Jacob Lee; Eric Xu | Completed |
 | Nov. 13 | Nov. 19 | Integrate datasets | Join the cleaned datasets using crash IDs and dates, validate the joins, and prepare crash-level, person-level, and daily analysis tables, plus a cross-table review list. | Eric Xu | Completed |
-| Nov. 13 | Nov. 21 | Assess integrated data quality | After integration, assess the four quality dimensions and review matching rates, row counts, and unmatched records with Eric. | Yifei Zhang | Not started |
-| Nov. 20 | Nov. 25 | Analyze and visualize | Each member will analyze their selected research question, create supporting tables and visualizations, and write up their methods and findings. | All members; one question per member | Not started |
-| Nov. 20 | Nov. 26 | Document and reproduce workflow | Complete the data dictionary, source citations, dependency information, automated workflow, and reproduction instructions. The run-all workflow and reproduction instructions are done; the data dictionary and metadata remain. | Jiacheng Lin; Eric Xu | In progress |
-| Nov. 27 | Nov. 27 | Review ethics and limitations | Assess privacy, bias, coverage gaps, interpretation limits, and data-sharing restrictions. | All members | Not started |
-| Nov. 27 | Nov. 27 | Complete the final report and submission | Jiacheng will compile the report from all members' contributions. The team will review findings, verify reproducibility, check course requirements, and finalize the submission. | Jiacheng Lin; all members | In planning |
+| Nov. 13 | Dec. 7 | Assess integrated data quality | After integration, assess the four quality dimensions and review matching rates, row counts, and unmatched records with Eric. | Yifei Zhang | Completed |
+| Nov. 20 | Dec. 7–8 | Analyze and visualize | Each member will analyze their selected research question, create supporting tables and visualizations, and write up their methods and findings. | All members; one question per member | Completed |
+| Nov. 20 | Dec. 7–8 | Document and reproduce workflow | Complete the data dictionary, source citations, dependency information, automated workflow, and reproduction instructions. The run-all workflow, data dictionary, metadata, license files, and reproduction instructions are done. | Jiacheng Lin; Eric Xu | Completed |
+| Nov. 27 | Dec. 7–9 | Review ethics and limitations | Assess privacy, bias, coverage gaps, interpretation limits, and data-sharing restrictions. | All members | Completed |
+| Nov. 27 | Dec. 8–9 | Complete the final report and submission | Jiacheng compiled the report from all members' contributions. The team reviewed findings, verified reproducibility, checked course requirements, and finalized the submission. | Jiacheng Lin; all members | Completed |
 
 ## Constraints
 

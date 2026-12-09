@@ -257,7 +257,7 @@ Tables: [`q2_by_road_user.csv`](results/q2_by_road_user.csv), [`q2_coverage.csv`
 
 ### Q3: Injured people by age group (Yifei Zhang)
 
-I used `data/integrated/person_level.csv`. The 101 people with a blank injury classification and the 145,664 people with no usable age (29.61%) are left out of the age-group proportions, which leaves 346,226 people. The injury proportion is highest for ages 0-17 (**18.7%**, 95% CI 18.2-19.2%), falls to **11.2%** at ages 45-54, and rises slightly to 12.3% at 65+ (13.0% overall). The differences are statistically significant (chi-square = 998.5, df = 6, p = 1.9e-212), but the association is weak (Cramér's V = 0.054). Part of the high 0-17 proportion comes from who is in that group: 79.6% are passengers. When each age group is reweighted to the overall mix of person types, the 0-17 proportion drops to 13.9%, close to 18-24 (13.6%) and 25-34 (13.7%). The Unknown age group has a much lower injury proportion (3.2%), and 55.8% of its people are in hit-and-run crashes. Missing age is therefore not random, and the results describe people whose age was recorded. These are associations in reported crashes, not causal effects.
+I used `data/integrated/person_level.csv`. Excluding 101 people with a blank injury classification and 145,664 with no usable age (29.61%) leaves 346,226 people. The injury proportion is highest for ages 0-17 (**18.7%**, 95% CI 18.2-19.2%) and lowest at ages 45-54 (**11.2%**); it is 13.0% overall. The association is statistically significant but weak (chi-square = 998.5, df = 6, p = 1.9e-212, Cramér's V = 0.054). Part of the high 0-17 proportion comes from who is in that group: 79.6% are passengers. Reweighted to the overall mix of person types, the 0-17 proportion drops to 13.9%. The Unknown age group has a much lower injury proportion (3.2%), and 55.8% of its people are in hit-and-run crashes, so missing age is not random.
 
 Tables: [`q3_by_age_group.csv`](results/q3_by_age_group.csv), [`q3_age_coverage.csv`](results/q3_age_coverage.csv), [`q3_by_age_and_person_type.csv`](results/q3_by_age_and_person_type.csv), [`q3_tests.csv`](results/q3_tests.csv). Figure:
 
@@ -265,7 +265,7 @@ Tables: [`q3_by_age_group.csv`](results/q3_by_age_group.csv), [`q3_age_coverage.
 
 ### Q4: Do injury proportions by road user type differ between wet and dry days? (Jiacheng Lin)
 
-We found no clear evidence that injury proportions differed between wet and dry days among drivers, passengers, pedestrians, or cyclists involved in reported Chicago crashes in 2023–2024. The estimated injury proportions were lower on wet days for drivers, passengers, and cyclists, and higher for pedestrians. All four 95% confidence intervals for the differences included zero.
+We found no clear evidence that injury proportions differed between wet and dry days among drivers, passengers, pedestrians, or cyclists in reported crashes in 2023–2024. The estimates were lower on wet days for drivers, passengers, and cyclists, and higher for pedestrians. All four 95% confidence intervals for the differences included zero.
 
 | Road user type | Dry days: injured / known (%) | Wet days: injured / known (%) | Wet minus dry (percentage points; 95% CI) |
 | --- | ---: | ---: | ---: |
@@ -278,7 +278,7 @@ The figure shows the injury proportions on dry and wet days (left) and the wet m
 
 ![Q4: Injury proportions on wet and dry days](results/q4_injury_proportions_wet_dry.png)
 
-We used the same four road user groups and injury definition as Q2 (491,303 people). Wet days had measurable precipitation at O'Hare, and the 79 trace-only days counted as dry. We grouped observations by crash date when estimating uncertainty. The joint test for a wet versus dry difference gave p = 0.202, and the test of whether the difference varies by road user type gave p = 0.231. Excluding trace days did not change the conclusion. Cyclists had the largest gap, 2.02 points lower on wet days, but also the widest confidence interval. More crashes happen on wet days (Q1), but the share of people injured in them did not clearly change (Q4).
+We used the same four groups and injury definition as Q2 (491,303 people). The joint test for a wet versus dry difference gave p = 0.202, and the test of whether the difference varies by road user type gave p = 0.231. Excluding trace days did not change the conclusion. Cyclists had the largest gap, 2.02 points lower on wet days, but also the widest confidence interval. More crashes happen on wet days (Q1), but the share of people injured in them did not clearly change.
 
 **Q4 files:** [Analysis script](scripts/analyze_q4.py) · [Results table](results/q4_by_road_user_and_weather.csv) · [Coverage](results/q4_coverage.csv) · [Tests](results/q4_tests.csv)
 
